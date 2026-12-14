@@ -45,7 +45,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 <header>
   <div class="wrap">
     <a href="#top" aria-label="ytribe 홈"><img src="logo-main.png" alt="ytribe"></a>
-    <nav><a href="#proof">성과</a><a href="#cases">사례</a><a href="#compare">비교</a><a href="#free">무료 배포</a><a href="#package">패키지</a><a class="btn" href="#ask">상담 신청</a></nav>
+    <nav><a href="#proof">성과</a><a href="#cases">사례</a><a href="#compare">비교</a><a href="#package">패키지</a><a href="#free">무료 배포</a><a class="btn" href="#ask">상담 신청</a></nav>
   </div>
 </header>
 
@@ -164,6 +164,12 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </div>
 
 <style>
+.q{display:block;width:fit-content;background:var(--alt);color:var(--ink);font-size:15px;font-weight:700;padding:10px 16px;border-radius:18px 18px 18px 4px;margin:0 0 22px}
+.q.qd{background:#1d2030;color:#c9cde0}
+section#network .q{background:#fff}
+</style>
+
+<style>
 .wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 .wy article{border-radius:18px;padding:28px 24px;border:1px solid var(--line)}
 .wy .n{font-size:15px;font-weight:800;color:var(--ind)}
@@ -173,6 +179,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section>
   <div class="wrap">
+    <p class="q">“고객 후기가 장비 영업이랑 무슨 상관이죠?”</p>
     <span class="tag">왜 이 상품인가요</span>
     <h2>장비 영업의 마지막 한 걸음,<br>고객 수요</h2>
     <div class="wy">
@@ -180,6 +187,37 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
       <article><span class="n">02</span><h3>소비자는 광고보다 후기를 믿습니다</h3><p>실제 경험담에 저장과 댓글이 몰립니다.</p></article>
       <article><span class="n">03</span><h3>직접 광고엔 한계가 있습니다</h3><p>의료광고 제약 밖의 확산 경로가 필요합니다.</p></article>
     </div>
+  </div>
+</section>
+
+<style>
+.ins{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.ins h2 em{font-style:normal;color:var(--cream)}
+.ib{display:grid;gap:20px}
+.ib .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.ib .t b{color:var(--cream)}
+.ib i{display:block;height:12px;border-radius:6px;width:0;transition:width 1.2s ease}
+.ib .lk{background:#3a3d4a;margin-bottom:5px}.ib .c{background:#8f9cf0}
+.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+.cd{border-radius:16px;background:#1a1c24;padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.cd small{font-size:12px;color:#9da2bf;font-weight:700}
+.cd b{font-size:clamp(28px,3vw,36px);color:#fff}
+.cd span{font-size:13px;margin-top:auto}
+@media(max-width:880px){.ins{grid-template-columns:minmax(0,1fr)}.cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="dk">
+  <div class="wrap">
+    <p class="q qd">“후기는 다 올리잖아요. 뭐가 달라요?”</p>
+    <div class="ins">
+      <div>
+        <span class="tag" style="color:var(--cream)">진행 사례 인사이트</span>
+        <h2>좋아요보다 댓글이<br><em>최대 6.9배</em></h2>
+        <p style="margin-top:16px;font-size:17px">자동 DM 릴스에선 댓글 = 관심 고객입니다.</p>
+      </div>
+      <div class="ib" id="ib"></div>
+    </div>
+    <div class="cs" id="cs"></div>
+    <p class="ex" style="margin-top:14px;color:#8a8ea8">2026년 게시물 기준 · 계정과 인물은 비공개 · 원본은 상담 시 공유</p>
   </div>
 </section>
 
@@ -205,6 +243,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </style>
 <section id="proof">
   <div class="wrap">
+    <p class="q">“그 댓글이 진짜 병원 문의로 이어져요?”</p>
     <span class="tag">콘텐츠 → 병원 문의</span>
     <h2>콘텐츠가 쌓이면,<br>병원 상담창이 바빠집니다</h2>
     <div class="pf">
@@ -227,48 +266,6 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </section>
 
 <style>
-.ins{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.ins h2 em{font-style:normal;color:var(--cream)}
-.ib{display:grid;gap:20px}
-.ib .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
-.ib .t b{color:var(--cream)}
-.ib i{display:block;height:12px;border-radius:6px;width:0;transition:width 1.2s ease}
-.ib .lk{background:#3a3d4a;margin-bottom:5px}.ib .c{background:#8f9cf0}
-.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
-.cd{border-radius:16px;background:#1a1c24;padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.cd small{font-size:12px;color:#9da2bf;font-weight:700}
-.cd b{font-size:clamp(28px,3vw,36px);color:#fff}
-.cd span{font-size:13px;margin-top:auto}
-@media(max-width:880px){.ins{grid-template-columns:minmax(0,1fr)}.cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="dk">
-  <div class="wrap">
-    <div class="ins">
-      <div>
-        <span class="tag" style="color:var(--cream)">진행 사례 인사이트</span>
-        <h2>좋아요보다 댓글이<br><em>최대 6.9배</em></h2>
-        <p style="margin-top:16px;font-size:17px">자동 DM 릴스에선 댓글 = 관심 고객입니다.</p>
-      </div>
-      <div class="ib" id="ib"></div>
-    </div>
-    <div class="cs" id="cs"></div>
-    <p class="ex" style="margin-top:14px;color:#8a8ea8">2026년 게시물 기준 · 계정과 인물은 비공개 · 원본은 상담 시 공유</p>
-  </div>
-</section>
-
-<style>
-.ct{margin-top:40px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
-.ct table{width:100%;border-collapse:collapse;font-size:15px}
-.ct th,.ct td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
-.ct th{background:var(--alt);font-weight:700;color:var(--ink)}
-.ct th.y{background:var(--ink);color:#fff}
-.ct td:first-child,.ct th:first-child{text-align:left}
-.ct td.y{background:#f3f5ff;font-weight:800;color:var(--ind)}
-.ct tr:last-child td{border-bottom:0}
-.no{color:#c2c5d3}.mid{color:var(--mute)}
-@media(max-width:600px){.ct th,.ct td{padding:12px 10px;font-size:13px}}
-</style>
-<style>
 .nw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
 .nw article,.cx article{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
 .nw article{padding:22px 18px;text-align:center}
@@ -286,8 +283,19 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .ph{opacity:.55}.ph .av,.ph .th{background:repeating-linear-gradient(45deg,#eef0f5 0 10px,#f6f7fa 10px 20px)}
 @media(max-width:860px){.nw{grid-template-columns:repeat(2,minmax(0,1fr))}.cx{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="q">“실제로 해본 적은 있어요?”</p>
+    <span class="tag">진행 사례</span>
+    <h2>직접 운영한 캠페인</h2>
+    <div class="cx" id="cx"></div>
+  </div>
+</section>
+
 <section id="network" style="background:var(--alt)">
   <div class="wrap">
+    <p class="q">“누가 올려주는데요?”</p>
     <span class="tag">보유 네트워크</span>
     <h2>지금 바로 섭외 가능한<br>뷰티 크리에이터</h2>
     <div class="nw" id="nw"></div>
@@ -295,115 +303,28 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
   </div>
 </section>
 
-<section id="cases">
-  <div class="wrap">
-    <span class="tag">진행 사례</span>
-    <h2>직접 운영한 캠페인</h2>
-    <div class="cx" id="cx"></div>
-  </div>
-</section>
+<style>
+.ct{margin-top:40px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.ct table{width:100%;border-collapse:collapse;font-size:15px}
+.ct th,.ct td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.ct th{background:var(--alt);font-weight:700;color:var(--ink)}
+.ct th.y{background:var(--ink);color:#fff}
+.ct td:first-child,.ct th:first-child{text-align:left}
+.ct td.y{background:#f3f5ff;font-weight:800;color:var(--ind)}
+.ct tr:last-child td{border-bottom:0}
+.no{color:#c2c5d3}.mid{color:var(--mute)}
+@media(max-width:600px){.ct th,.ct td{padding:12px 10px;font-size:13px}}
+</style>
 
 <section id="compare">
   <div class="wrap">
+    <p class="q">“다른 대행사도 체험단 하던데요?”</p>
     <span class="tag">같은 체험단, 다른 결과</span>
     <h2>같은 체험단,<br>다른 운영</h2>
     <div class="ct"><table>
       <thead><tr><th>항목</th><th>일반 대행사</th><th class="y">와이트라이브</th></tr></thead>
       <tbody id="ctb"></tbody>
     </table></div>
-  </div>
-</section>
-
-<style>
-.dg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.dg ul{margin:24px 0 28px;padding:0;list-style:none;display:grid;gap:12px;font-size:17px;color:var(--ink);font-weight:600}
-.dg li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:10px}
-.rp{border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(11,13,18,.35)}
-.rp .h{background:var(--ink);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-.rp .h span{color:#9a9eac;font-weight:500}
-.rp .b{padding:20px 22px;display:grid;gap:16px}
-.rp .r{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:14px}
-.rp .r b{text-align:right;color:var(--ink)}
-.rp .t{height:10px;border-radius:5px;background:var(--alt);overflow:hidden}
-.rp .t i{display:block;height:100%;background:var(--ind);border-radius:5px;width:0;transition:width 1.2s ease}
-.rp .r.c .t i{background:#c9ccd6}
-.rp .f{border-top:1px solid var(--line);padding:14px 22px;font-size:14px;color:var(--ink);font-weight:700;background:#f8f9ff}
-.rp .f em{font-style:normal;color:var(--ind)}
-.fl .st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
-.fl .st b{width:44px;height:44px;border-radius:50%;background:var(--alt);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px}
-.fl .st strong{display:block;font-size:16px;color:var(--ink)}
-.fl .st span{font-size:13px;color:var(--mute)}
-.fl .st.on{border-color:var(--ind);background:#f5f6ff}
-.fl .st.on b{background:var(--ind);color:#fff}
-@media(max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}.rp .r{grid-template-columns:96px minmax(0,1fr) 52px}}
-</style>
-<section id="free">
-  <div class="wrap dg">
-    <div>
-      <span class="tag">무료 배포 서비스</span>
-      <h2>한 번 만든 콘텐츠,<br>한 번 더 퍼뜨립니다</h2>
-      <ul><li>체험단 콘텐츠를 자사 채널에 재배포</li><li>배포 비용 추가 없음</li><li>같은 예산으로 노출 지면 확대</li></ul>
-      <a class="btn" href="#ask">상담 신청하기</a>
-    </div>
-    <div>
-      <div class="rp" aria-label="무료 배포 흐름">
-        <div class="h">콘텐츠 1건이 지나가는 길<span>운영 흐름</span></div>
-        <div class="b fl">
-          <div class="st"><b>01</b><div><strong>체험단 발행</strong><span>블로그 · 릴스 · 돋보기</span></div></div>
-          <div class="st"><b>02</b><div><strong>성과 콘텐츠 선별</strong><span>반응 좋은 콘텐츠만 골라서</span></div></div>
-          <div class="st on"><b>03</b><div><strong>자사 채널 무료 배포</strong><span>와이트라이브 콘텐츠 리스트로 2차 확산</span></div></div>
-        </div>
-        <div class="f">배포 비용 <em>0원</em> · 체험단 DB·자사 채널을 직접 운영해서 가능합니다</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;align-items:stretch}
-.pk article{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
-.pk article.hot{border:2.5px solid var(--org);box-shadow:0 20px 50px -28px rgba(11,13,18,.45)}
-.pk .bd{position:absolute;top:-14px;left:24px;background:var(--org);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
-.pk .nm{font-size:15px;font-weight:800;color:var(--mute)}
-.pk .pr{font-size:40px;color:var(--ink)}
-.pk .pr small{font-size:16px;font-weight:600;color:var(--mute)}
-.pk .ds{font-size:14px;color:var(--mute)}
-.pk ul{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
-.pk li{padding:10px 0;border-bottom:1px solid var(--line)}
-.pk li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
-.pk .btn{margin-top:auto}
-@media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr);gap:22px}}
-</style>
-<section id="package">
-  <div class="wrap">
-    <span class="tag">패키지</span>
-    <h2>블로그 · 릴스 · 돋보기,<br>예산에 맞춰 구성합니다</h2>
-    <div class="pk">
-      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">검색·릴스 반응부터 확보</p><ul><li>네이버 내돈내산 블로그</li><li>인스타 내돈내산 릴스 + 자동 DM</li><li>자사 채널 무료 배포</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
-      <article class="hot"><span class="bd">가장 추천</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">돋보기까지 3채널 풀 구성</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>블로그·릴스 인원 확대</li><li>돋보기 발행량 확대</li><li>자사 채널 무료 배포</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
-      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li>자사 채널 무료 배포</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
-    </div>
-    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정</p>
-  </div>
-</section>
-
-<style>
-.tl{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
-.tl::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:var(--line)}
-.tl div{position:relative}
-.tl .w{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;position:relative}
-.tl div:last-child .w{background:var(--ind)}
-.tl small{display:block;margin-top:16px;font-size:13px;font-weight:800;color:var(--mute)}
-.tl h3{font-size:19px;margin:4px 0 8px}
-.tl ul{margin:0;padding-left:16px;font-size:14px;color:var(--mute)}
-.tl li{margin:3px 0}
-@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{top:0;bottom:0;left:21px;right:auto;width:2px;height:auto}.tl div{padding-left:64px}.tl .w{position:absolute;left:0;top:0}.tl small{margin-top:0}}
-</style>
-<section id="process">
-  <div class="wrap">
-    <span class="tag">계약 후 진행 방식</span>
-    <h2>계약 후 8주,<br>이렇게 진행됩니다</h2>
-    <div class="tl" id="tl"></div>
   </div>
 </section>
 
@@ -434,19 +355,126 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 </section>
 
 <style>
-.faq details{border-bottom:1px solid var(--line);padding:20px 0}
-.faq summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--ind)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin-top:10px;font-size:15px;color:var(--mute);max-width:780px}
-.fq{margin-top:32px;border-top:2px solid var(--ink)}
+.tl{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.tl::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:var(--line)}
+.tl div{position:relative}
+.tl .w{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;position:relative}
+.tl div:last-child .w{background:var(--ind)}
+.tl small{display:block;margin-top:16px;font-size:13px;font-weight:800;color:var(--mute)}
+.tl h3{font-size:19px;margin:4px 0 8px}
+.tl ul{margin:0;padding-left:16px;font-size:14px;color:var(--mute)}
+.tl li{margin:3px 0}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{top:0;bottom:0;left:21px;right:auto;width:2px;height:auto}.tl div{padding-left:64px}.tl .w{position:absolute;left:0;top:0}.tl small{margin-top:0}}
 </style>
-<section class="faq">
+<section id="process">
   <div class="wrap">
-    <span class="tag">FAQ</span>
-    <h2>자주 묻는 질문</h2>
-    <div class="fq" id="fq"></div>
+    <p class="q">“좋아요. 계약하면 뭐부터 해요?”</p>
+    <span class="tag">계약 후 진행 방식</span>
+    <h2>계약 후 8주,<br>이렇게 진행됩니다</h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px;align-items:stretch}
+.pk article{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.pk article.hot{border:2.5px solid var(--org);box-shadow:0 20px 50px -28px rgba(11,13,18,.45)}
+.pk .bd{position:absolute;top:-14px;left:24px;background:var(--org);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px}
+.pk .nm{font-size:15px;font-weight:800;color:var(--mute)}
+.pk .pr{font-size:40px;color:var(--ink)}
+.pk .pr small{font-size:16px;font-weight:600;color:var(--mute)}
+.pk .ds{font-size:14px;color:var(--mute)}
+.pk ul{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
+.pk li{padding:10px 0;border-bottom:1px solid var(--line)}
+.pk li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
+.pk .btn{margin-top:auto}
+@media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+<section id="package">
+  <div class="wrap">
+    <p class="q">“그래서, 얼마예요?”</p>
+    <span class="tag">패키지</span>
+    <h2>블로그 · 릴스 · 돋보기,<br>예산에 맞춰 구성합니다</h2>
+    <div class="pk">
+      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">검색·릴스 반응부터 확보</p><ul><li>네이버 내돈내산 블로그</li><li>인스타 내돈내산 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 무료 배포</b> (475만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
+      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">돋보기까지 3채널 풀 구성</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>블로그·릴스 인원 확대</li><li>돋보기 발행량 확대</li><li><b style="color:var(--ind)">돋보기 무료 배포</b> (475만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
+      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 무료 배포</b> (475만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
+    </div>
+    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정</p>
+  </div>
+</section>
+
+<style>
+.dg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.dg ul{margin:24px 0 28px;padding:0;list-style:none;display:grid;gap:12px;font-size:17px;color:var(--ink);font-weight:600}
+.dg li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:10px}
+.rp{border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(11,13,18,.35)}
+.rp .h{background:var(--ink);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.rp .h span{color:#9a9eac;font-weight:500}
+.rp .b{padding:20px 22px;display:grid;gap:16px}
+.rp .r{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:14px}
+.rp .r b{text-align:right;color:var(--ink)}
+.rp .t{height:10px;border-radius:5px;background:var(--alt);overflow:hidden}
+.rp .t i{display:block;height:100%;background:var(--ind);border-radius:5px;width:0;transition:width 1.2s ease}
+.rp .r.c .t i{background:#c9ccd6}
+.rp .f{border-top:1px solid var(--line);padding:14px 22px;font-size:14px;color:var(--ink);font-weight:700;background:#f8f9ff}
+.rp .f em{font-style:normal;color:var(--ind)}
+.fl .st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.fl .st b{width:44px;height:44px;border-radius:50%;background:var(--alt);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px}
+.fl .st strong{display:block;font-size:16px;color:var(--ink)}
+.fl .st span{font-size:13px;color:var(--mute)}
+.fl .st.on{border-color:var(--ind);background:#f5f6ff}
+.fl .st.on b{background:var(--ind);color:#fff}
+@media(max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}.rp .r{grid-template-columns:96px minmax(0,1fr) 52px}}
+</style>
+<style>
+.fr{background:var(--ink);color:#c9cde0}
+.fr h2{color:#fff}.fr h2 em{font-style:normal;color:var(--cream)}
+.fr .q{background:#1d2030;color:#c9cde0}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.fv .big{font-size:clamp(48px,7vw,84px);font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.fv .big small{font-size:.3em;color:#9da2bf;font-weight:700;margin-left:6px}
+.fv .st2{position:relative;display:inline-block;color:#9da2bf;font-size:18px;font-weight:700;margin-bottom:10px}
+.fv .st2::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--ind);transform:rotate(-4deg)}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0}
+.fx div{background:#1a1c24;border-radius:14px;padding:18px}
+.fx b{display:block;font-size:30px;color:#fff}
+.fx span{font-size:13px}
+.fv p.d{font-size:15px;line-height:1.7}
+.eg{background:#fff;border-radius:22px;overflow:hidden;color:#262626;max-width:420px;margin-left:auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.eg .sb{display:flex;align-items:center;gap:8px;margin:12px;padding:9px 12px;border-radius:10px;background:#efefef;font-size:13px;color:#8e8e8e}
+.eg .gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.eg .gd a,.eg .gd div{aspect-ratio:1;background:#e7e8ec;position:relative;display:block;background-size:cover;background-position:center}
+.eg .gd .on{background:linear-gradient(135deg,#2440ff,#9fb0ff)}
+.eg .gd .on span{position:absolute;left:8px;bottom:8px;right:8px;color:#fff;font-size:11px;font-weight:700;line-height:1.3}
+.eg .gd .on b{position:absolute;top:8px;right:8px;font-size:10px;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:2px 7px}
+.eg .cp{padding:12px 14px;font-size:12px;color:#737373}
+.lk2{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.lk2 a{border:1px solid #3a3d4a;color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;text-decoration:none}
+@media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}.eg{margin:0 auto}}
+</style>
+<section id="free" class="fr">
+  <div class="wrap">
+    <p class="q">“…잠깐, 이것도 그냥 준다고요?”</p>
+    <div class="fv">
+      <div>
+        <span class="tag" style="color:var(--cream)">모든 패키지 무료 포함</span>
+        <h2>인스타그램 돋보기,<br><em>475만 원어치</em> 얹어 드립니다</h2>
+        <div class="fx">
+          <div><b class="num">5<small style="font-size:16px">건</small></b><span>컨셉 콘텐츠 제작</span></div>
+          <div><b class="num">30<small style="font-size:16px">건</small></b><span>돋보기 영역 발행</span></div>
+        </div>
+        <p class="d">돋보기는 인스타그램 검색(탐색) 탭에 뜨는 정보형 콘텐츠입니다. 와이트라이브가 운영하는 자사 채널에 올려, 체험단 후기와 함께 한 번 더 노출합니다.</p>
+        <div class="lk2" id="frl"></div>
+      </div>
+      <div>
+        <div class="eg" aria-label="인스타그램 돋보기 탭 예시">
+          <div class="sb">⌕ 검색</div>
+          <div class="gd" id="frg"></div>
+          <div class="cp">파란 칸 = 와이트라이브 돋보기 콘텐츠 노출 예시</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -506,6 +534,23 @@ form .btn{width:100%;min-height:58px;font-size:17px;background:var(--ink)}
 </section>
 
 <style>
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--ind)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:10px;font-size:15px;color:var(--mute);max-width:780px}
+.fq{margin-top:32px;border-top:2px solid var(--ink)}
+</style>
+<section class="faq">
+  <div class="wrap">
+    <span class="tag">FAQ</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="fq" id="fq"></div>
+  </div>
+</section>
+
+<style>
 footer{background:var(--ink);color:#8a8ea8;font-size:13px;padding:26px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 footer img{height:20px}
@@ -553,6 +598,12 @@ $('nw').innerHTML=NW.map(([n,f,c,img])=>`<article class="${n?'':'ph'}"><div clas
 const CX=[['','','','','',''],['','','','','',''],['','','','','','']];
 $('cx').innerHTML=CX.map(([pf,t,it,r,img,url])=>{const inner=`<div class="th"${img?` style="background-image:url('${img}')"`:''}><span class="pf">${pf||'플랫폼'}</span></div><div class="tx"><b>${t||'사례 업데이트 예정'}</b><span>${it||'품목'}</span><div class="rs">${r||'—'}</div></div>`;return `<article class="${t?'':'ph'}">${url?`<a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${inner}</a>`:inner}</article>`}).join('');
 
+/* 무료 배포 돋보기 — 예시 링크 채우기: [제목, URL] */
+const FRL=[['돋보기 예시 1',''],['돋보기 예시 2',''],['돋보기 예시 3','']];
+$('frl').innerHTML=FRL.filter(x=>x[1]).map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+const FRG=[0,['셀럽 관리 루틴','♡ 539'],0,0,0,['동안 비결 5가지','♡ 417'],['다이어트 전후 관리','♡ 397'],0,0];
+$('frg').innerHTML=FRG.map(x=>x?`<div class="on"><b>${x[1]}</b><span>${x[0]}</span></div>`:'<div></div>').join('');
+
 /* 비교표 */
 const Y='<span>●</span>',M='<span class="mid">▲</span>',N='<span class="no">✕</span>';
 const cp=[['체험단 모집·발행',Y,Y],['댓글 자동 DM으로 관심 고객 확보',N,Y],['자사 채널 무료 배포',N,Y],['블로그·릴스·돋보기 한 팀이 동시 운영',M,Y],['원장님 미팅용 영업 자료 제공',N,Y],['인플루언서 시술 이력 사전 확인',N,Y],['발행 전 문구·태그 검수',M,Y]];
@@ -563,7 +614,7 @@ const tl=[['1주차','킥오프',['소구점 정리','후보 리스트 공유']]
 $('tl').innerHTML=tl.map(([w,h,l],i)=>`<div><span class="w">${i+1}</span><small>${w}</small><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 /* FAQ */
-const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','인플루언서 전원과 비밀유지 계약을 맺고 진행합니다.'],['인플루언서를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['최소 기간이 있나요?','1회 2개월(8주)이 기본입니다.'],['어떤 채널로 진행하나요?','네이버 내돈내산 블로그, 인스타그램 내돈내산 릴스(자동 DM), 인스타그램 돋보기 3채널을 섞어 운영합니다. 스타터는 블로그·릴스 2채널, 그로스부터 돋보기까지 3채널입니다.'],['무료 배포는 어떻게 되나요?','발행된 체험단 콘텐츠 중 반응 좋은 것을 와이트라이브 자사 채널에 추가 비용 없이 한 번 더 배포합니다.']];
+const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','인플루언서 전원과 비밀유지 계약을 맺고 진행합니다.'],['인플루언서를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['최소 기간이 있나요?','1회 2개월(8주)이 기본입니다.'],['어떤 채널로 진행하나요?','네이버 내돈내산 블로그, 인스타그램 내돈내산 릴스(자동 DM), 인스타그램 돋보기 3채널을 섞어 운영합니다. 스타터는 블로그·릴스 2채널, 그로스부터 돋보기까지 3채널입니다.'],['무료 배포는 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(475만 원 상당)이 무료로 포함됩니다. 와이트라이브 자사 채널에 올라갑니다.']];
 $('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 스크롤 등장 시 애니메이션 */
