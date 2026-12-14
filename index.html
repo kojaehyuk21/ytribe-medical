@@ -45,7 +45,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 <header>
   <div class="wrap">
     <a href="#top" aria-label="ytribe 홈"><img src="logo-main.png" alt="ytribe"></a>
-    <nav><a href="#proof">성과</a><a href="#compare">비교</a><a href="#free">무료 배포</a><a href="#package">패키지</a><a class="btn" href="#ask">상담 신청</a></nav>
+    <nav><a href="#proof">성과</a><a href="#cases">사례</a><a href="#compare">비교</a><a href="#free">무료 배포</a><a href="#package">패키지</a><a class="btn" href="#ask">상담 신청</a></nav>
   </div>
 </header>
 
@@ -268,6 +268,41 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .no{color:#c2c5d3}.mid{color:var(--mute)}
 @media(max-width:600px){.ct th,.ct td{padding:12px 10px;font-size:13px}}
 </style>
+<style>
+.nw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.nw article,.cx article{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.nw article{padding:22px 18px;text-align:center}
+.nw .av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:var(--alt);background-size:cover;background-position:center}
+.nw b{display:block;color:var(--ink);font-size:15px}
+.nw .fl2{font-size:13px;color:var(--mute);margin-top:2px}
+.nw .cg{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--ind);background:#f0f2ff;border-radius:999px;padding:4px 10px}
+.cx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.cx .th{aspect-ratio:4/5;background:var(--alt);background-size:cover;background-position:center;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px}
+.cx .pf{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:4px 10px}
+.cx .tx{padding:16px 18px}
+.cx .tx b{display:block;color:var(--ink);font-size:16px}
+.cx .tx span{font-size:13px;color:var(--mute)}
+.cx .rs{margin-top:10px;font-size:20px;font-weight:800;color:var(--ind)}
+.ph{opacity:.55}.ph .av,.ph .th{background:repeating-linear-gradient(45deg,#eef0f5 0 10px,#f6f7fa 10px 20px)}
+@media(max-width:860px){.nw{grid-template-columns:repeat(2,minmax(0,1fr))}.cx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="network" style="background:var(--alt)">
+  <div class="wrap">
+    <span class="tag">보유 네트워크</span>
+    <h2>지금 바로 섭외 가능한<br>뷰티 크리에이터</h2>
+    <div class="nw" id="nw"></div>
+    <p class="ex" style="margin-top:14px">일부 공개 · 전체 리스트는 상담 시 제공</p>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <span class="tag">진행 사례</span>
+    <h2>직접 운영한 캠페인</h2>
+    <div class="cx" id="cx"></div>
+  </div>
+</section>
+
 <section id="compare">
   <div class="wrap">
     <span class="tag">같은 체험단, 다른 결과</span>
@@ -433,6 +468,14 @@ form .btn{width:100%;min-height:58px;font-size:17px;background:var(--ink)}
 .ct2{margin-top:24px;font-size:15px;line-height:1.9}
 .ct2 b{color:#fff}
 @media(max-width:880px){.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+.nc{margin-top:28px;background:#253f94;border-radius:16px;color:#f1f2f6;max-width:460px;box-shadow:0 20px 40px -24px rgba(0,0,0,.5);overflow:hidden}
+.nc-t{font-size:34px;font-weight:800;letter-spacing:-.04em;text-align:center;padding:34px 20px 30px;border-bottom:2px solid #f1f2f6}
+.nc-b{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:22px 24px 8px;font-size:13px;line-height:1.55}
+.nc-n b{font-size:16px;margin-right:4px}
+.nc-c a{color:#f1f2f6;font-weight:700;font-size:14px;text-decoration:none}
+.nc-c small{display:block;margin-top:8px;font-size:12px;opacity:.9}
+.nc img{height:24px;margin:14px 24px 22px}
+@media(max-width:520px){.nc-b{grid-template-columns:minmax(0,1fr)}.nc-t{font-size:28px}}
 </style>
 <section class="ask" id="ask">
   <div class="wrap">
@@ -440,7 +483,14 @@ form .btn{width:100%;min-height:58px;font-size:17px;background:var(--ink)}
       <img src="logo-white.png" alt="ytribe">
       <h2>장비명만 남겨주세요.<br>맞춤 구성안을 보내드립니다.</h2>
       <p style="margin-top:16px;font-size:17px">영업일 1일 안에 연락드립니다 · 상담 무료</p>
-      <div class="ct2">직접 연락 · <b>홍성영 부장</b><br><a href="tel:+821046516710">010-4651-6710</a> · <a href="mailto:ythsy94@ytribe.co.kr">ythsy94@ytribe.co.kr</a></div>
+      <div class="nc" aria-label="담당자 명함">
+        <div class="nc-t">make it spread</div>
+        <div class="nc-b">
+          <div class="nc-n"><b>고재혁</b> Ko Jae Hyuk<br><b>이사</b> Director</div>
+          <div class="nc-c"><a href="tel:+821033941559">010-3394-1559</a><br><a href="mailto:rhwogur21@ytribe.co.kr">rhwogur21@ytribe.co.kr</a><small>경기도 부천시 조마루로385번길 92, 원미동<br>부천테크노밸리 U1 CENTER 1529호, 1530호</small></div>
+        </div>
+        <img src="logo-white.png" alt="ytribe">
+      </div>
     </div>
     <form id="f" novalidate>
       <input name="company" placeholder="회사명 *" autocomplete="organization" aria-label="회사명">
@@ -495,6 +545,13 @@ $('ib').innerHTML=ins.map(([n,l,c])=>`<div><div class="t"><span>${n}</span><b>${
 /* 사례 카드 */
 const cs=[['댓글','7991','신부관리 정보 릴스'],['좋아요','5859','홈케어 기기 리뷰 릴스'],['댓글','5037','피부과 정착 릴스'],['조회','53469','관리데이 브이로그'],['댓글','1469','피부과 후기 릴스'],['좋아요','539','돋보기 · 셀럽 관리'],['좋아요','417','돋보기 · 동안 비결'],['좋아요','397','돋보기 · 다이어트']];
 $('cs').innerHTML=cs.map(([k,v,t])=>`<div class="cd"><small>${k}</small><b class="num" data-to="${v}">0</b><span>${t}</span></div>`).join('');
+
+/* 보유 네트워크 — 채우기: [이름/핸들, 팔로워, 카테고리, 프로필 이미지 URL] */
+const NW=[['','','',''],['','','',''],['','','',''],['','','',''],['','','',''],['','','',''],['','','',''],['','','','']];
+$('nw').innerHTML=NW.map(([n,f,c,img])=>`<article class="${n?'':'ph'}"><div class="av"${img?` style="background-image:url('${img}')"`:''}></div><b>${n||'@업데이트 예정'}</b><div class="fl2">${f?'팔로워 '+f:'팔로워 —'}</div><span class="cg">${c||'뷰티'}</span></article>`).join('');
+/* 진행 사례 — 채우기: [플랫폼, 캠페인명, 품목, 성과, 썸네일 URL, 링크] */
+const CX=[['','','','','',''],['','','','','',''],['','','','','','']];
+$('cx').innerHTML=CX.map(([pf,t,it,r,img,url])=>{const inner=`<div class="th"${img?` style="background-image:url('${img}')"`:''}><span class="pf">${pf||'플랫폼'}</span></div><div class="tx"><b>${t||'사례 업데이트 예정'}</b><span>${it||'품목'}</span><div class="rs">${r||'—'}</div></div>`;return `<article class="${t?'':'ph'}">${url?`<a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${inner}</a>`:inner}</article>`}).join('');
 
 /* 비교표 */
 const Y='<span>●</span>',M='<span class="mid">▲</span>',N='<span class="no">✕</span>';
