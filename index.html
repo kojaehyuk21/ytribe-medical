@@ -203,7 +203,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
       <article>
         <div class="il">
           <div class="sr ad"><small>광고</small><b>○○ 리프팅 12월 특가 이벤트</b><span>ad.○○clinic.com</span></div>
-          <div class="sr hi"><small>블로그</small><b>○○ 리프팅 3회차, 내돈내산 솔직 후기</b><span>댓글 24 · 공감 61</span></div>
+          <div class="sr hi"><small>블로그</small><b>○○ 리프팅 3회차, 솔직 사용 후기</b><span>댓글 24 · 공감 61</span></div>
           <div class="sr"><small>카페</small><b>○○ 받아보신 분 통증 어때요?</b><span>댓글 31</span></div>
         </div>
         <div class="tx"><span class="n">02</span><h3>소비자는 광고보다 후기를 믿습니다</h3><p>검색 결과에서 클릭이 몰리는 곳은 경험담입니다.</p></div>
@@ -299,6 +299,20 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .mk{display:flex;gap:16px;font-size:13px;margin-top:14px;color:var(--mute)}
 .mk b{color:var(--ind)}
 @media(max-width:860px){.pfw{grid-template-columns:minmax(0,1fr)}}
+/* 스크롤 등장 애니메이션 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.kk.anim .m{opacity:0;transform:translateX(-26px)}
+.kk.anim .m.r{transform:translateX(26px)}
+.kk.anim .sys{opacity:0}
+.kk.anim .m.show,.kk.anim .sys.show{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.kk .ty{align-self:flex-start;background:#fff;border-radius:4px 14px 14px 14px;padding:10px 14px;display:none;gap:4px}
+.kk .ty i{width:6px;height:6px;border-radius:50%;background:#9aa6b4;animation:ty 1s infinite}
+.kk .ty i:nth-child(2){animation-delay:.15s}.kk .ty i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.md-mk .kk .m,.md-mk .kk .sys{opacity:1!important;transform:none!important}
+.md-mk .kk .ty{display:none!important}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 <section id="proof">
   <div class="wrap">
@@ -311,8 +325,10 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
         <div class="m"><small>인스타 보고 문의</small>릴스 보고 연락드려요! ○○ 리프팅 여기서도 받을 수 있나요?</div>
         <div class="m r">네 가능합니다 :) 상담 예약 도와드릴까요?</div>
         <div class="m"><small>블로그 보고 문의</small>후기 보고 왔는데 ○○ 장비 있는 지점 맞죠?</div>
+        <div class="m r">네 보유 지점 맞아요! 원하시는 날짜 알려주세요</div>
         <div class="m"><small>카페 추천</small>카페에서 추천받았어요. 가격 문의드립니다</div>
-        <div class="sys">오늘 같은 시술 문의 12건</div>
+        <div class="m"><small>돋보기 보고 문의</small>연예인들 많이 받는 그 시술 맞죠? 예약하고 싶어요</div>
+        <div class="sys">오늘 같은 시술 문의 <b id="kkn">0</b>건</div>
       </div>
       <div class="gr">
         <h3>시술명 검색·병원 문의 추이</h3>
@@ -489,9 +505,9 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
     <span class="tag">패키지</span>
     <h2>블로그 · 릴스 · 돋보기,<br>예산에 맞춰 구성합니다</h2>
     <div class="pk">
-      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">검색·릴스 반응부터 확보</p><ul><li>네이버 내돈내산 블로그</li><li>인스타 내돈내산 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (475만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
-      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">돋보기까지 3채널 풀 구성</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>블로그·릴스 인원 확대</li><li>돋보기 발행량 확대</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (475만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
-      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (475만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
+      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">검색·릴스 반응부터 확보</p><ul><li>네이버 실사용 후기 블로그</li><li>인스타 실사용 후기 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
+      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">돋보기까지 3채널 풀 구성</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>블로그·릴스 인원 확대</li><li>돋보기 발행량 확대</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
+      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
     </div>
     <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정</p>
   </div>
@@ -578,7 +594,7 @@ footer img{height:20px}
     <div class="fv">
       <div>
         <span class="tag" style="color:var(--cream)">모든 패키지 · 돋보기 서비스 발행</span>
-        <h2>인스타그램 돋보기,<br><em>475만 원 상당</em>을 서비스로 발행합니다</h2>
+        <h2>인스타그램 돋보기,<br><em>575만 원 상당</em>을 서비스로 발행합니다</h2>
         <div class="fx">
           <div><b class="num">5<small>건</small></b><span>컨셉 콘텐츠 제작</span></div>
           <div><b class="num">30<small>건</small></b><span>돋보기 영역 발행</span></div>
@@ -679,11 +695,11 @@ const J=[
   m:()=>`<p class="md-note">연애 예능 출연진 등 관리 브이로그 예시입니다.</p><div class="md-g">${YT_VIDEO.map(v=>`<iframe src="https://www.youtube-nocookie.com/embed/${v}" height="200" loading="lazy" allowfullscreen title="유튜브 예시"></iframe>`).join('')}</div><p class="h3s" style="margin-top:18px">채널 예시</p>${linkList(YT_CH)}`},
  {pf:'카페',t:'맘카페·뷰티카페에서 실제 반응 확인',p:'커뮤니티 인터랙션',go:'“받아본 사람 있나?”',
   m:()=>`<p class="md-note">카페 내 질문·후기 흐름 예시 화면입니다.</p><div class="md-mk">${document.querySelector('.nc').outerHTML}</div>`},
- {pf:'블로그',t:'내돈내산 후기로 통증·가격 확인',p:'네이버 내돈내산 블로그',go:'“아프진 않나?”',
-  m:()=>`<p class="md-note">댓글이 실제로 달리는 블로그가 핵심입니다. 내돈내산 시술 후기 예시입니다.</p>${linkList(BLOG.map((u,i)=>['내돈내산 시술 후기 예시 '+(i+1),u]))}`},
+ {pf:'블로그',t:'실사용 후기로 통증·가격 확인',p:'네이버 실사용 후기 블로그',go:'“아프진 않나?”',
+  m:()=>`<p class="md-note">댓글이 실제로 달리는 블로그가 핵심입니다. 실사용 시술 후기 예시입니다.</p>${linkList(BLOG.map((u,i)=>['실사용 시술 후기 예시 '+(i+1),u]))}`},
  {pf:'돋보기',t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”',
   m:()=>`<p class="md-note">인스타그램 검색 탭에 노출되는 정보형 콘텐츠 예시입니다.</p><div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`},
- {pf:'릴스',t:'릴스 후기와 댓글 반응 확인',p:'내돈내산 릴스 체험단',go:'“다들 어디서 받지?”',
+ {pf:'릴스',t:'릴스 후기와 댓글 반응 확인',p:'실사용 후기 릴스',go:'“다들 어디서 받지?”',
   m:()=>`<p class="md-note">댓글이 많이 달리는 릴스가 핵심입니다. 릴스 후기 예시입니다.</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
  {pf:'자동 DM',t:'댓글 달면 장비 보유 병원 안내',p:'릴스 자동 DM',go:'“근처에 있네”',
   m:()=>`<p class="md-note">댓글을 단 고객에게 자동으로 발송되는 DM 예시 화면입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div>`},
@@ -729,7 +745,7 @@ $('cat').innerHTML=['뷰티','라이프스타일','육아·맘','연애 예능 �
 /* 차별점 */
 const cp=[['설계 단위','상품 하나씩 판매','고객 여정 전체를 보고 빈칸을 채움'],['크리에이터 선별','팔로워 수 위주','댓글·반응이 실제로 나오는 계정 위주'],['채널','외부 매체 구매','자사 운영 채널 + 크리에이터 DB 직접 보유'],['전환 장치','발행하고 끝','댓글 → 자동 DM → 병원 안내로 연결'],['의료 리스크','사후 대응','발행 전 문구 검수 · 크리에이터 시술 이력 확인'],['보고','종료 후 1회','데일리 시트 공유 + 결과 보고서 + 영업 자료']];
 $('ctb').innerHTML=cp.map(([a,b,c])=>`<tr><td>${a}</td><td class="n">${b}</td><td class="y">${c}</td></tr>`).join('');
-const pd=[['블로그','진짜 내돈내산처럼 보이는 블로거만','체험단 티 나는 계정은 빼고, 댓글이 실제로 달리는 블로그를 고릅니다.'],['릴스 + 자동 DM','댓글이 많은 크리에이터 우선','댓글 반응이 좋은 계정을 섭외하고, 댓글을 상담 DM으로 바꿉니다.'],['돋보기','자사 채널에 직접 발행','외부 구매 없이 와이트라이브 채널에서 탐색 탭 노출을 만듭니다.'],['유튜브 롱폼','관리 브이로그 섭외','연애 예능 출연진 등 관리 일상을 보여줄 수 있는 크리에이터를 섭외합니다.'],['커뮤니티','검색되는 대화 관리','카페에서 장비를 찾는 질문과 답변 흐름을 관리합니다.']];
+const pd=[['블로그','소통이 살아 있는 블로거만','이웃 반응과 댓글이 실제로 오가는 블로그를 골라 섭외합니다.'],['릴스 + 자동 DM','댓글이 많은 크리에이터 우선','댓글 반응이 좋은 계정을 섭외하고, 댓글을 상담 DM으로 바꿉니다.'],['돋보기','자사 채널에 직접 발행','외부 구매 없이 와이트라이브 채널에서 탐색 탭 노출을 만듭니다.'],['유튜브 롱폼','관리 브이로그 섭외','연애 예능 출연진 등 관리 일상을 보여줄 수 있는 크리에이터를 섭외합니다.'],['커뮤니티','검색되는 대화 관리','카페에서 장비를 찾는 질문과 답변 흐름을 관리합니다.']];
 $('pd5').innerHTML=pd.map(([a,b,c])=>`<article><span class="pf">${a}</span><h3>${b}</h3><p>${c}</p></article>`).join('');
 
 /* 진행 프로세스 */
@@ -744,7 +760,7 @@ fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'
 $('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
-const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 채널로 진행하나요?','네이버 내돈내산 블로그, 인스타그램 내돈내산 릴스(자동 DM 포함), 인스타그램 돋보기를 섞어 운영합니다. 스타터는 블로그·릴스 2채널, 그로스부터 돋보기까지 3채널입니다.'],['서비스 발행은 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(475만 원 상당)이 서비스로 포함됩니다. 와이트라이브 자사 채널에 발행됩니다.']];
+const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 채널로 진행하나요?','네이버 실사용 후기 블로그, 인스타그램 실사용 후기 릴스(자동 DM 포함), 인스타그램 돋보기를 섞어 운영합니다. 스타터는 블로그·릴스 2채널, 그로스부터 돋보기까지 3채널입니다.'],['서비스 발행은 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 와이트라이브 자사 채널에 발행됩니다.']];
 $('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 브랜드 로고 흐름 (텍스트 임시) */
@@ -755,6 +771,27 @@ $('mq').innerHTML=one+one.replace(/<span /g,'<span aria-hidden="true" ');
 /* 스크롤 등장 시 애니메이션 */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);if(el.dataset.to)run(el);if(el.dataset.h)el.style.height=el.dataset.h+'%';if(el.dataset.w)el.style.width=el.dataset.w+'%'}),{threshold:.3});
 document.querySelectorAll('[data-to],[data-h],[data-w]').forEach(el=>io.observe(el));
+
+
+/* 상담창 채팅 순차 등장 */
+(()=>{const kk=document.querySelector('#proof .kk');if(!kk||RM)return;
+kk.classList.add('anim');const items=[...kk.querySelectorAll('.m,.sys')];
+const ty=document.createElement('div');ty.className='ty';ty.innerHTML='<i></i><i></i><i></i>';kk.appendChild(ty);
+const n=$('kkn');
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let t=300;
+items.forEach((el,i)=>{const left=el.classList.contains('m')&&!el.classList.contains('r');
+if(left){setTimeout(()=>{kk.insertBefore(ty,el);ty.style.display='flex'},t);t+=650}
+setTimeout(()=>{ty.style.display='none';el.classList.add('show');if(el.classList.contains('sys'))(n.dataset.to='12',run(n))},t);t+=left?450:700});
+},{threshold:.35}).observe(kk)})();
+
+/* 섹션별 스크롤 등장 */
+if(!RM&&'IntersectionObserver' in window){
+const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.cat,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.ask .l>*,.ask .r,.fq details,.lg2 .hd';
+const els=[...document.querySelectorAll(sel)];
+els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s');el.classList.add('rv')});
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>ro.observe(el));
+}
 
 /* 폼 */
 $('ch').innerHTML=['장비','스킨부스터','필러·톡신','리프팅 실','기타'].map(v=>`<label><input type="checkbox" name="item" value="${v}">${v}</label>`).join('');
