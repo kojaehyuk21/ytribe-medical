@@ -513,7 +513,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .thg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .thg button{all:unset;cursor:pointer;position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#1a1c24}
 .thg button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
-.thg iframe{position:absolute;left:0;top:-58px;width:100%;height:calc(100% + 260px);border:0;pointer-events:none}
+.thg iframe{position:absolute;left:0;top:0;width:326px;height:900px;border:0;pointer-events:none;transform-origin:0 0;transform:scale(var(--s,.4)) translateY(-54px)}
 .thg button::after{content:"보기";position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;color:#fff;background:rgba(11,13,18,.7);border-radius:999px;padding:3px 8px}
 @media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}.thg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 13. 문의 */
@@ -738,7 +738,9 @@ $('tl').innerHTML=tl.map(([w,h,l],i)=>`<div><span class="w">${i+1}</span><small>
 
 /* 돋보기 서비스 발행 썸네일 */
 const DOT_OK=DOT.filter(id=>!NO_EMBED.has(id));
-$('thg').innerHTML=DOT_OK.map((id,i)=>`<button type="button" data-i="${i}" aria-label="돋보기 예시 ${i+1} 크게 보기"><iframe src="https://www.instagram.com/p/${id}/embed/" loading="lazy" tabindex="-1" title="돋보기 예시 ${i+1}"></iframe></button>`).join('');
+$('thg').innerHTML=DOT_OK.map((id,i)=>`<button type="button" data-i="${i}" aria-label="돋보기 예시 ${i+1} 크게 보기"><iframe src="https://www.instagram.com/p/${id}/embed/" scrolling="no" loading="lazy" tabindex="-1" title="돋보기 예시 ${i+1}"></iframe></button>`).join('');
+const fitThumb=()=>$('thg').querySelectorAll('button').forEach(b=>b.style.setProperty('--s',(b.clientWidth/326).toFixed(4)));
+fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'));else addEventListener('resize',fitThumb);
 $('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
