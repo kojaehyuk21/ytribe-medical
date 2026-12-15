@@ -142,13 +142,6 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
     </div>
   </div>
 </section>
-<div class="lg2" aria-label="함께한 브랜드">
-  <div class="wrap hd">
-    <h3>뷰티 캠페인 1,200건+, 2040 여성 고객의 반응을 압니다</h3>
-    <div class="st3"><div><b class="num" data-to="1648">0</b><span>누적 협업 브랜드</span></div><div><b class="num" data-to="1200" data-suf="+">0</b><span>뷰티 캠페인</span></div></div>
-  </div>
-  <div class="mq" id="mq"></div>
-</div>
 
 <style>
 .q{display:block;width:fit-content;background:var(--alt);color:var(--ink);font-size:15px;font-weight:700;padding:10px 16px;border-radius:18px 18px 18px 4px;margin:0 0 22px}
@@ -219,6 +212,53 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
       </article>
     </div>
   </div>
+</section>
+
+<style>
+/* 뷰티 = 시술 고객 */
+.bt{overflow:hidden;padding-bottom:64px}
+.bt h2 em{font-style:normal;color:var(--ind)}
+.eq{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center}
+.eqb{border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:#fff}
+.eqb small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.eqb b{font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--ink)}
+.eqb.on{background:var(--ind);border-color:var(--ind)}
+.eqb.on small{color:#c7d0ff}.eqb.on b{color:#fff}
+.eqs{font-size:44px;font-weight:800;color:var(--ind)}
+.bt3{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bt3 div{background:var(--alt);border-radius:18px;padding:22px}
+.bt3 b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+.bt3 p{font-size:14px;color:var(--mute)}
+.bst{margin-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:28px}
+.bst p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;color:var(--ink);font-weight:500}
+.bst p b{font-weight:800;box-shadow:inset 0 -10px 0 #dfe4ff}
+.bst .st3{display:flex;gap:32px}
+.bst .st3 b{display:block;font-size:clamp(30px,3.4vw,40px);color:var(--ind)}
+.bst .st3 span{font-size:13px;color:var(--mute)}
+.bt .mq{margin-top:36px}
+@media(max-width:760px){.eq{grid-template-columns:minmax(0,1fr)}.eqs{text-align:center;line-height:1}.bt3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="bt" id="beauty">
+  <div class="wrap">
+    <p class="q">“근데 의료 마케팅은 처음 아니에요?”</p>
+    <span class="tag">뷰티 마케팅 전문</span>
+    <h2>시술을 문의하는 고객,<br>결국 <em>뷰티 고객</em>입니다</h2>
+    <div class="eq">
+      <div class="eqb"><small>장비사가 만나야 할 고객</small><b>시술 고민하는<br>2040 여성</b></div>
+      <span class="eqs">=</span>
+      <div class="eqb on"><small>와이트라이브가 매일 만나는 고객</small><b>뷰티 브랜드를 사는<br>2040 여성</b></div>
+    </div>
+    <div class="bt3">
+      <div><b>같은 피드</b><p>화장품 리뷰를 보던 피드에서 시술 후기를 봅니다.</p></div>
+      <div><b>같은 질문</b><p>"효과 있어요? 아파요? 어디서 해요?" 묻는 방식이 같습니다.</p></div>
+      <div><b>같은 크리에이터</b><p>뷰티 크리에이터가 관리 루틴으로 시술을 이야기합니다.</p></div>
+    </div>
+    <div class="bst">
+      <p>그 고객의 반응을,<br><b>뷰티 캠페인 1,200번으로</b> 먼저 배웠습니다.</p>
+      <div class="st3"><div><b class="num" data-to="1200" data-suf="+">0</b><span>뷰티 캠페인</span></div><div><b class="num" data-to="1648">0</b><span>누적 협업 브랜드</span></div></div>
+    </div>
+  </div>
+  <div class="mq" id="mq" aria-label="함께한 뷰티 브랜드"></div>
 </section>
 
 <style>
@@ -814,7 +854,7 @@ setTimeout(()=>{ty.style.display='none';el.classList.add('show');if(el.classList
 
 /* 섹션별 스크롤 등장 */
 if(!RM&&'IntersectionObserver' in window){
-const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.lk3,.ask .l>*,.ask .r,.fq details,.lg2 .hd';
+const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.lk3,.ask .l>*,.ask .r,.fq details,.eq>*,.bt3>div,.bst';
 const els=[...document.querySelectorAll(sel)];
 els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s');el.classList.add('rv')});
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
