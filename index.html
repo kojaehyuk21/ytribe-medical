@@ -519,8 +519,12 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 /* 13. 문의 */
 .ask{background:linear-gradient(90deg,var(--ind) 50%,#fff 50%);color:#dfe4ff;padding:0}
 .ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ask .l{padding:100px 48px 100px 0}
-.ask .r{padding:100px 0 100px 56px;background:#fff}
+.ask .l{padding:100px 48px 100px 0;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ask .pr2{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:16px;color:#fff;font-weight:600}
+.ask .pr2 li{display:flex;align-items:center;gap:10px;min-height:58px;border-top:1px solid rgba(255,255,255,.28)}
+.ask .pr2 li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
+.ask .pr2 li::before{content:"✓";font-weight:800;color:#c7d0ff}
+.ask .r{padding:100px 0 100px 56px;background:#fff;position:relative}
 .ask h2{color:#fff}
 .ask img{height:28px;margin-bottom:24px;display:block}
 .ask .r h3{font-size:22px;margin-bottom:6px}
@@ -532,11 +536,14 @@ input:focus{outline:0;border-bottom-color:var(--ind)}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .ch label{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;color:#6b6f80;cursor:pointer;min-height:42px}
 .ch label:has(input:checked){border-color:var(--ind);color:var(--ind);font-weight:700}
-.ch input{width:auto;margin:0;padding:0;border:0}
+.ch input,.ag input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;margin:0;padding:0;border:1.5px solid #c9ccd6;border-radius:4px;background:#fff;display:inline-grid;place-content:center;cursor:pointer}
+.ch input:checked,.ag input:checked{background:var(--ind);border-color:var(--ind)}
+.ch input:checked::after,.ag input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .ag{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute);margin-top:14px}
-.ag input{width:auto;margin-top:3px;flex:none;padding:0}
+.ag input{margin-top:2px}
 form .btn{width:100%;min-height:58px;font-size:17px;background:var(--ind);margin-top:14px}
-#msg{font-size:14px;font-weight:600;min-height:20px}
+#msg{position:absolute;left:56px;right:0;bottom:66px;font-size:14px;font-weight:600}
+@media(max-width:880px){#msg{left:20px;bottom:24px}}
 @media(max-width:880px){.ask{background:var(--ind)}.ask .wrap{grid-template-columns:minmax(0,1fr);padding:0}.ask .l{padding:72px 20px 40px}.ask .r{padding:40px 20px 56px}}
 /* FAQ */
 .faq details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -592,9 +599,12 @@ footer img{height:20px}
 <section class="ask" id="ask">
   <div class="wrap">
     <div class="l">
-      <img src="logo-white.png" alt="ytribe">
-      <h2>장비명만 남겨주세요.<br>맞춤 구성안을 보내드립니다.</h2>
-      <p style="margin-top:16px;font-size:17px">입력 30초 · 영업일 1일 안에 연락드립니다 · 상담 무료</p>
+      <div>
+        <img src="logo-white.png" alt="ytribe">
+        <h2>장비명만 남겨주세요.<br>맞춤 구성안을 보내드립니다.</h2>
+        <p style="margin-top:16px;font-size:17px">입력 30초 · 상담 무료</p>
+      </div>
+      <ul class="pr2"><li>영업일 1일 안에 담당자가 연락드립니다</li><li>장비에 맞춘 채널 구성안을 제안드립니다</li><li>상담 내용은 외부에 공유하지 않습니다</li></ul>
     </div>
     <div class="r">
       <h3>상담 신청</h3>
@@ -648,7 +658,7 @@ const run=el=>{const to=+el.dataset.to,suf=el.dataset.suf||'';if(RM){el.textCont
 /* 예시 콘텐츠 링크 (상품별) */
 const BLOG=['https://blog.naver.com/yeonjuoh620/224509378199','https://blog.naver.com/00_0508/224510902090','https://blog.naver.com/miffya506/224503246112'];
 const YT_VIDEO=['WtwFsl9SW6w'];
-const YT_CH=[['조두팔이라고','https://www.youtube.com/@%EC%A1%B0%EB%91%90%ED%8C%94%EC%9D%B4%EB%9D%BC%EA%B3%A0'],['채널 A','https://www.youtube.com/channel/UCAbhooUR9thtUYAkLxk9iBg'],['홍주 hongju','https://www.youtube.com/@%ED%99%8D%EC%A3%BChongju'],['채널 B','https://www.youtube.com/channel/UCE1rlSYNq9ZyxQIUV6y9ZwA'],['hyemin2004 (연애 예능 출연진)','https://www.youtube.com/@hyemin2004']];
+const YT_CH=[['조두팔','https://www.youtube.com/@%EC%A1%B0%EB%91%90%ED%8C%94%EC%9D%B4%EB%9D%BC%EA%B3%A0'],['THE 프리지아','https://www.youtube.com/channel/UCAbhooUR9thtUYAkLxk9iBg'],['홍주(hongju)','https://www.youtube.com/@%ED%99%8D%EC%A3%BChongju'],['여원 YEOWON','https://www.youtube.com/channel/UCE1rlSYNq9ZyxQIUV6y9ZwA'],['기몌민','https://www.youtube.com/@hyemin2004']];
 const REELS=['DYuFfwKPzgX','Dfoq2G2TK8F','Dd45KwAzLH5','DgKTjm2Ssmb','DgXm0GJStn2','DeMoM5qS4bp'];
 const DOT=['Db-W3hOn-b6','DfCMf4JiQuP','DUeQJuIj5SV','DeyeqBGge_O','DZrYan9jXH9','Deu8fP4D4kn','DVGDm9Yj2cu','Dc4hFA4kX7g','DUzm8y3EkSF','Dgb9px-RhBm','DdlJn7BiPuA','DeqQJohGHCy'];
 const igEmbed=id=>`<iframe src="https://www.instagram.com/p/${id}/embed/" height="560" loading="lazy" title="인스타그램 예시 콘텐츠"></iframe>`;
