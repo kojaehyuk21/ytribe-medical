@@ -531,7 +531,23 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .thg button:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 .thg iframe{position:absolute;left:0;top:0;width:326px;height:900px;border:0;pointer-events:none;transform-origin:0 0;transform:scale(var(--s,.4)) translateY(-54px)}
 .thg button::after{content:"보기";position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;color:#fff;background:rgba(11,13,18,.7);border-radius:999px;padding:3px 8px}
-@media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}.thg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lk3{margin-top:28px;background:#15171f;border:1px solid #23263a;border-radius:20px;padding:26px}
+.lk3 h3{color:#fff;font-size:22px;line-height:1.35;margin:6px 0 16px}
+.fl3{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+.fl3 li{counter-increment:f;font-size:13px;font-weight:700;color:#dfe3f7;background:#1d2030;border-radius:999px;padding:8px 13px}
+.fl3 li::before{content:counter(f);display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--ind);color:#fff;font-size:11px;margin-right:7px}
+.pn{display:block;background:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;color:#222;border-top:3px solid #ff4b4b;transition:transform .2s}
+.pn:hover{transform:translateY(-2px)}
+.pn-h{display:flex;align-items:center;gap:6px;font-size:12px;color:#888}
+.pn-h b{color:#ff4b4b;font-weight:900;font-size:13px}
+.pn-h em{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:#ff4b4b;border:1px solid #ff4b4b;border-radius:999px;padding:2px 8px}
+.pn strong{display:block;font-size:16px;line-height:1.45;margin:10px 0 6px;color:#111}
+.pn-q{display:block;font-size:13px;color:#666}
+.pn-m{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:12px;color:#888}
+.pn-m b{color:#111}
+.pn-m i{font-style:normal;margin-left:auto;font-weight:700;color:var(--ind)}
+@media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 13. 문의 */
 .ask{background:linear-gradient(90deg,var(--ind) 50%,#fff 50%);color:#dfe4ff;padding:0;border-bottom:1px solid var(--line)}
 .ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -607,6 +623,18 @@ footer img{height:20px}
       <div>
         <div class="thg" id="thg"></div>
         <p class="ex" style="color:#8a8ea8;margin-top:10px">돋보기 콘텐츠 예시 · 눌러서 크게 보기</p>
+        <div class="lk3">
+          <span class="tag" style="color:var(--cream)">이렇게 연계도 가능합니다</span>
+          <h3>돋보기 한 장이,<br>커뮤니티 랭킹까지 번집니다</h3>
+          <ol class="fl3"><li>돋보기 카드뉴스 발행</li><li>커뮤니티에서 재확산</li><li>랭킹 진입 · 대화 확산</li></ol>
+          <a class="pn" href="https://pann.nate.com/talk/375763952" target="_blank" rel="noopener">
+            <span class="pn-h"><b>nate</b> 판 · 톡톡 · 사는 얘기<em>랭킹</em></span>
+            <strong>님들 현백코어 앎? 요즘 뜨는건데 뭔 목동맘 공식 그런게 있나봄</strong>
+            <span class="pn-q">“…인스타에 뜬 카드뉴스 가져와보면”</span>
+            <span class="pn-m"><span>조회 <b class="num" data-to="64847">0</b></span><span>2026.12.10</span><i>원문 보기 ↗</i></span>
+          </a>
+          <p class="ex" style="color:#8a8ea8;margin-top:10px">공개 게시물 예시 · 조회수는 2026년 12월 15일 확인 기준</p>
+        </div>
       </div>
     </div>
   </div>
@@ -786,7 +814,7 @@ setTimeout(()=>{ty.style.display='none';el.classList.add('show');if(el.classList
 
 /* 섹션별 스크롤 등장 */
 if(!RM&&'IntersectionObserver' in window){
-const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.ask .l>*,.ask .r,.fq details,.lg2 .hd';
+const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.lk3,.ask .l>*,.ask .r,.fq details,.lg2 .hd';
 const els=[...document.querySelectorAll(sel)];
 els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s');el.classList.add('rv')});
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
