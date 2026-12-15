@@ -9,7 +9,7 @@
 <link rel="icon" href="symbol-main.png">
 <style>
 @font-face{font-family:SUIT;src:url(SUIT-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--ind:#2440ff;--ind2:#2440ff;--ink:#0b0d12;--cream:#9fb0ff;--org:#0b0d12;--sky:#2440ff;--bg:#fff;--alt:#f3f4f6;--body:#3b3f52;--mute:#7c8096;--line:#e4e6ef}
+:root{color-scheme:light;--ind:#4253a3;--ind2:#4253a3;--ink:#0b0d12;--cream:#aab5ea;--org:#0b0d12;--sky:#4253a3;--bg:#fff;--alt:#f3f4f6;--body:#3b3f52;--mute:#7c8096;--line:#e4e6ef}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 SUIT,Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:72px}
@@ -39,6 +39,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 header img{height:26px;display:block}
 nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
 nav a{text-decoration:none}
+nav a:not(.btn){position:relative;padding:6px 0;transition:color .2s}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--ind);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a.on{color:var(--ind)}
+nav a.on::after{transform:scaleX(1)}
 nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 @media(max-width:780px){nav a:not(.btn){display:none}}
 </style>
@@ -151,7 +155,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .why .big{font-size:clamp(34px,5.6vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:#fff;max-width:900px}
 .why .big em{font-style:normal;color:var(--cream)}
 .why .ans{margin-top:26px;font-size:clamp(19px,2.2vw,24px);color:#dfe3f7;font-weight:600;max-width:760px}
-.why .ans b{color:#fff;box-shadow:inset 0 -10px 0 rgba(36,64,255,.55)}
+.why .ans b{color:#fff;box-shadow:inset 0 -10px 0 rgba(66,83,163,.55)}
 .wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}
 .wy article{border-radius:20px;background:#15171f;border:1px solid #23263a;overflow:hidden;display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:0}
 .wy .tx{padding:24px 24px 28px}
@@ -223,7 +227,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .eqb small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
 .eqb b{font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--ink)}
 .eqb.on{background:var(--ind);border-color:var(--ind)}
-.eqb.on small{color:#c7d0ff}.eqb.on b{color:#fff}
+.eqb.on small{color:#c9d0ee}.eqb.on b{color:#fff}
 .eqs{font-size:44px;font-weight:800;color:var(--ind)}
 .bt3{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .bt3 div{background:var(--alt);border-radius:18px;padding:22px}
@@ -231,7 +235,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .bt3 p{font-size:14px;color:var(--mute)}
 .bst{margin-top:48px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:28px}
 .bst p{font-size:clamp(20px,2.4vw,26px);line-height:1.45;color:var(--ink);font-weight:500}
-.bst p b{font-weight:800;box-shadow:inset 0 -10px 0 #dfe4ff}
+.bst p b{font-weight:800;box-shadow:inset 0 -10px 0 #e1e5f5}
 .bst .st3{display:flex;gap:32px}
 .bst .st3 b{display:block;font-size:clamp(30px,3.4vw,40px);color:var(--ind)}
 .bst .st3 span{font-size:13px;color:var(--mute)}
@@ -424,7 +428,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .ct th.y{background:var(--ink);color:#fff}
 .ct td:first-child{font-weight:700;color:var(--ink);width:22%}
 .ct td.n{color:var(--mute)}
-.ct td.y{background:#f3f5ff;font-weight:700;color:var(--ind)}
+.ct td.y{background:#f2f4fb;font-weight:700;color:var(--ind)}
 .ct tr:last-child td{border-bottom:0}
 .pd5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
 .pd5 article{border:1px solid var(--line);border-radius:18px;padding:22px 18px}
@@ -499,7 +503,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
   </div>
 </section>
 
-<section class="dk">
+<section class="dk" id="us">
   <div class="wrap">
     <p class="q qd">“그래서 왜 와이트라이브예요?”</p>
     <span class="tag" style="color:var(--cream)">왜 와이트라이브인가요</span>
@@ -564,7 +568,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .fx span{font-size:13px}
 .fx .w2{grid-column:span 2;background:var(--ind)}
 .fx .w2 b{font-size:clamp(40px,5vw,56px)}
-.fx .w2 span{color:#dfe4ff}
+.fx .w2 span{color:#e1e5f5}
 .fv p.d{font-size:15px;line-height:1.7;margin-top:18px}
 .thg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .thg button{all:unset;cursor:pointer;position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#1a1c24}
@@ -589,13 +593,13 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 @media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 13. 문의 */
-.ask{background:linear-gradient(90deg,var(--ind) 50%,#fff 50%);color:#dfe4ff;padding:0;border-bottom:1px solid var(--line)}
+.ask{background:linear-gradient(90deg,var(--ind) 50%,#fff 50%);color:#e1e5f5;padding:0;border-bottom:1px solid var(--line)}
 .ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .ask .l{padding:100px 48px 100px 0;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .ask .pr2{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:16px;color:#fff;font-weight:600}
 .ask .pr2 li{display:flex;align-items:center;gap:10px;min-height:58px;border-top:1px solid rgba(255,255,255,.28)}
 .ask .pr2 li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
-.ask .pr2 li::before{content:"✓";font-weight:800;color:#c7d0ff}
+.ask .pr2 li::before{content:"✓";font-weight:800;color:#c9d0ee}
 .ask .r{padding:100px 0 100px 56px;background:#fff;position:relative}
 .ask h2{color:#fff}
 .ask img{height:28px;margin-bottom:24px;display:block}
@@ -781,11 +785,11 @@ $('js').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 const up=[22,34,46,58,70,82,95],dn=[22,15,10,7,5,4,3],y=v=>H-24-v*(H-60)/100;
 const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
 const area=path(up)+` L${x(n-1)} ${H-24} L${x(0)} ${H-24} Z`;
-let g=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2440ff" stop-opacity=".18"/><stop offset="1" stop-color="#2440ff" stop-opacity="0"/></linearGradient></defs>`;
+let g=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4253a3" stop-opacity=".18"/><stop offset="1" stop-color="#4253a3" stop-opacity="0"/></linearGradient></defs>`;
 g+=`<line x1="${P}" x2="${W-P}" y1="${H-24}" y2="${H-24}" stroke="#e4e6ef"/>`;
 g+=`<path d="${area}" fill="url(#ga)"/><path d="${path(dn)}" fill="none" stroke="#c9ccd6" stroke-width="3" stroke-dasharray="6 6"/>`;
-g+=`<path id="jup" d="${path(up)}" fill="none" stroke="#2440ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-up.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="#fff" stroke="#2440ff" stroke-width="3"/><text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#7c8096">${J[i].pf}</text>`;if(i>0&&i<n-1)g+=`<text x="${(x(i-1)+x(i))/2}" y="${y((up[i-1]+up[i])/2)-14}" text-anchor="middle" font-size="11" font-weight="800" fill="#2440ff">이탈 방지</text>`});
+g+=`<path id="jup" d="${path(up)}" fill="none" stroke="#4253a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+up.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="#fff" stroke="#4253a3" stroke-width="3"/><text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#7c8096">${J[i].pf}</text>`;if(i>0&&i<n-1)g+=`<text x="${(x(i-1)+x(i))/2}" y="${y((up[i-1]+up[i])/2)-14}" text-anchor="middle" font-size="11" font-weight="800" fill="#4253a3">이탈 방지</text>`});
 g+=`<text x="${x(n-1)-10}" y="${y(95)-16}" text-anchor="end" font-size="14" font-weight="800" fill="#0b0d12">상담 예약</text>`;
 $('jsv').innerHTML=g;
 const pth=$('jup'),L=pth.getTotalLength?pth.getTotalLength():0;
@@ -861,6 +865,14 @@ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 els.forEach(el=>ro.observe(el));
 }
 
+/* 상단 메뉴 현재 위치 표시 */
+(()=>{const G={journey:['journey','proof'],cases:['cases','network'],diff:['diff','us','process'],package:['package','free']};
+const links=[...document.querySelectorAll('nav a:not(.btn)')];
+const upd=()=>{const y=innerHeight*0.35;let act=null;
+for(const [k,ids] of Object.entries(G))for(const id of ids){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)act=k}
+links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+act))};
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{upd();tk=0})}},{passive:true});addEventListener('resize',upd);upd()})();
+
 /* 폼 */
 $('ch').innerHTML=['장비','스킨부스터','필러·톡신','리프팅 실','기타'].map(v=>`<label><input type="checkbox" name="item" value="${v}">${v}</label>`).join('');
 const stk=$('stk');new IntersectionObserver(es=>{stk.style.display=es[0].isIntersecting?'none':'flex'}).observe($('ask'));
@@ -875,7 +887,7 @@ f.addEventListener('submit',async e=>{
   let ref='';try{ref=new URLSearchParams(location.search).get('ref')||''}catch(_){}
   b.append('ref',ref);
   const btn=f.querySelector('button');btn.disabled=true;say('접수 중...','#7c8096');
-  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:b});f.reset();say('접수 완료. 영업일 1일 안에 연락드리겠습니다.','#2440ff')}
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:b});f.reset();say('접수 완료. 영업일 1일 안에 연락드리겠습니다.','#4253a3')}
   catch(err){say('전송에 실패했습니다. 010-3394-1559로 연락 부탁드립니다.','#e5484d')}
   btn.disabled=false;
 });
