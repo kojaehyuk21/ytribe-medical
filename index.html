@@ -49,7 +49,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 <header>
   <div class="wrap">
     <a href="#top" aria-label="ytribe 홈"><img src="logo-main.png" alt="ytribe"></a>
-    <nav><a href="#journey">구매 여정</a><a href="#cases">사례</a><a href="#diff">차별점</a><a href="#package">패키지</a><a class="btn" href="#ask">상담 신청</a></nav>
+    <nav><a href="#journey">구매 여정</a><a href="#diff">차별점</a><a href="#package">패키지</a><a href="#spread">이슈 확산</a><a class="btn" href="#ask">상담 신청</a></nav>
   </div>
 </header>
 
@@ -272,7 +272,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .jg svg{width:100%;height:auto;display:block}
 .jg .lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .jg .lg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.js{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:18px}
+.js{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
 .js button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .2s,transform .2s}
 .js button:hover,.js button:focus-visible{border-color:var(--ind);transform:translateY(-3px)}
 .js button:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
@@ -288,7 +288,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .jx div{border-radius:18px;background:var(--alt);padding:22px}
 .jx b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
 .jx p{font-size:14px;color:var(--mute)}
-@media(max-width:1000px){.js{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.js{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.js{grid-template-columns:repeat(2,minmax(0,1fr))}.jx{grid-template-columns:minmax(0,1fr)}}
 /* 팝업 */
 dialog#md{border:0;border-radius:22px;padding:0;width:min(980px,94vw);max-height:88vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4)}
@@ -409,6 +409,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .dbn div{background:#fff;border-radius:18px;padding:24px}
 .dbn b{display:block;font-size:clamp(34px,4vw,46px);color:var(--ink)}
 .dbn span{font-size:14px;color:var(--mute)}
+.dk .dbn{margin:36px 0 0}.dk .dbn div{background:#15171f;border:1px solid #23263a}.dk .dbn b{color:#fff}.dk .dbn span{color:#9da2bf}
 .ch3{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ch3 article{background:#fff;border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center}
 .ch3 .av{width:48px;height:48px;border-radius:50%;flex:none;background:#e7e8ec;background-size:cover}
@@ -461,33 +462,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 @media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{top:0;bottom:0;left:21px;right:auto;width:2px;height:auto}.tl div{padding-left:64px}.tl .w{position:absolute;left:0;top:0}.tl small{margin-top:0}}
 </style>
 
-<section id="cases">
-  <div class="wrap">
-    <p class="q">“실제로 운영해 본 적은 있어요?”</p>
-    <span class="tag">상품별 운영 사례</span>
-    <h2>상품마다,<br>직접 운영한 결과로 보여드립니다</h2>
-    <div class="tb2" id="cxt" role="tablist" aria-label="상품 선택"></div>
-    <div class="cx" id="cx" role="tabpanel"></div>
-  </div>
-</section>
 
-<section class="db" id="network">
-  <div class="wrap">
-    <p class="q" style="background:#fff">“누가 올려주는데요?”</p>
-    <span class="tag">보유 채널 · 크리에이터 DB</span>
-    <h2>외부 매체를 사는 게 아니라,<br>직접 가진 채널로 움직입니다</h2>
-    <div class="dbn">
-      <div><b class="num" data-to="4000" data-suf="+">0</b><span>보유 크리에이터 DB</span></div>
-      <div><b class="num" data-to="322" data-suf="만+">0</b><span>자사 채널 팔로워</span></div>
-      <div><b class="num" data-to="4" data-suf="억+">0</b><span>누적 콘텐츠 조회</span></div>
-    </div>
-    <p class="h3s">자사 운영 채널</p>
-    <div class="ch3" id="ownch"></div>
-    <p class="h3s">대표 크리에이터</p>
-    <div class="ch3" id="crt"></div>
-    <p class="ex" style="margin-top:14px">일부 공개 · 전체 리스트는 상담 시 제공</p>
-  </div>
-</section>
 
 <section id="diff">
   <div class="wrap">
@@ -508,6 +483,11 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
     <p class="q qd">“그래서 왜 와이트라이브예요?”</p>
     <span class="tag" style="color:var(--cream)">왜 와이트라이브인가요</span>
     <h2>기획부터 확산까지,<br>한 팀이 끝까지 책임집니다</h2>
+    <div class="dbn">
+      <div><b class="num" data-to="4000" data-suf="+">0</b><span>보유 크리에이터 DB</span></div>
+      <div><b class="num" data-to="322" data-suf="만+">0</b><span>자사 채널 팔로워</span></div>
+      <div><b class="num" data-to="4" data-suf="억+">0</b><span>누적 콘텐츠 조회</span></div>
+    </div>
     <div class="us">
       <article><b>기획</b><h3>여정 단위 설계</h3><p>상품을 파는 게 아니라 고객 여정의 빈칸을 채웁니다.</p></article>
       <article><b>섭외</b><h3>직접 섭외 · 직접 검수</h3><p>크리에이터 DB에서 반응 좋은 계정만 골라 직접 섭외합니다.</p></article>
@@ -576,20 +556,12 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .thg iframe{position:absolute;left:0;top:0;width:326px;height:900px;border:0;pointer-events:none;transform-origin:0 0;transform:scale(var(--s,.4)) translateY(-54px)}
 .thg button::after{content:"보기";position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;color:#fff;background:rgba(11,13,18,.7);border-radius:999px;padding:3px 8px}
 .lk3{margin-top:28px;background:#15171f;border:1px solid #23263a;border-radius:20px;padding:26px}
+.lk3n{font-size:14px;color:#c9cde0;line-height:1.6;border-top:1px solid #23263a;padding-top:16px;margin:0}
 .lk3 h3{color:#fff;font-size:22px;line-height:1.35;margin:6px 0 16px}
 .fl3{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
 .fl3 li{counter-increment:f;font-size:13px;font-weight:700;color:#dfe3f7;background:#1d2030;border-radius:999px;padding:8px 13px}
 .fl3 li::before{content:counter(f);display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--ind);color:#fff;font-size:11px;margin-right:7px}
-.pn{display:block;background:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;color:#222;border-top:3px solid #ff4b4b;transition:transform .2s}
 .pn:hover{transform:translateY(-2px)}
-.pn-h{display:flex;align-items:center;gap:6px;font-size:12px;color:#888}
-.pn-h b{color:#ff4b4b;font-weight:900;font-size:13px}
-.pn-h em{font-style:normal;margin-left:auto;font-size:11px;font-weight:800;color:#ff4b4b;border:1px solid #ff4b4b;border-radius:999px;padding:2px 8px}
-.pn strong{display:block;font-size:16px;line-height:1.45;margin:10px 0 6px;color:#111}
-.pn-q{display:block;font-size:13px;color:#666}
-.pn-m{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:12px;color:#888}
-.pn-m b{color:#111}
-.pn-m i{font-style:normal;margin-left:auto;font-weight:700;color:var(--ind)}
 @media(max-width:880px){.fv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 13. 문의 */
@@ -663,17 +635,64 @@ footer img{height:20px}
         <p class="ex" style="color:#8a8ea8;margin-top:10px">돋보기 콘텐츠 예시 · 눌러서 크게 보기</p>
         <div class="lk3">
           <span class="tag" style="color:var(--cream)">이렇게 연계도 가능합니다</span>
-          <h3>돋보기 한 장이,<br>커뮤니티 랭킹까지 번집니다</h3>
+          <h3>돋보기 한 장이,<br>커뮤니티 대화까지 번집니다</h3>
           <ol class="fl3"><li>돋보기 카드뉴스 발행</li><li>커뮤니티에서 재확산</li><li>랭킹 진입 · 대화 확산</li></ol>
-          <a class="pn" href="https://pann.nate.com/talk/375763952" target="_blank" rel="noopener">
-            <span class="pn-h"><b>nate</b> 판 · 톡톡 · 사는 얘기<em>랭킹</em></span>
-            <strong>님들 현백코어 앎? 요즘 뜨는건데 뭔 목동맘 공식 그런게 있나봄</strong>
-            <span class="pn-q">“…인스타에 뜬 카드뉴스 가져와보면”</span>
-            <span class="pn-m"><span>조회 <b class="num" data-to="64847">0</b></span><span>2026.12.10</span><i>원문 보기 ↗</i></span>
-          </a>
-          <p class="ex" style="color:#8a8ea8;margin-top:10px">공개 게시물 예시 · 조회수는 2026년 12월 15일 확인 기준</p>
+          <p class="lk3n">돋보기 콘텐츠가 커뮤니티 랭킹까지 이어진 연계 사례는 미팅 때 추가로 보여드립니다.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 이슈 확산 마케팅 */
+.sp h2 em{font-style:normal;color:var(--ind)}
+.spf{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.spf div{counter-increment:s;border-top:3px solid var(--ink);padding:16px 2px 0}
+.spf div::before{content:"0" counter(s);display:block;font-size:13px;font-weight:800;color:var(--ind);margin-bottom:6px}
+.spf b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.spf p{font-size:14px;color:var(--mute)}
+.spc{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spc article{border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.spc .ic{width:46px;height:46px;border-radius:14px;background:var(--alt);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--ind)}
+.spc h3{font-size:20px}
+.spc p{font-size:14.5px;color:var(--mute)}
+.spc .tg{display:flex;flex-wrap:wrap;gap:6px}
+.spc .tg span{font-size:12px;font-weight:700;color:var(--ind);background:#eef0f9;border-radius:999px;padding:4px 10px}
+.spc button{all:unset;cursor:pointer;margin-top:auto;font-size:14px;font-weight:700;color:var(--ind)}
+.spc button:focus-visible{outline:3px solid var(--ind);outline-offset:3px;border-radius:4px}
+.spc .nt{margin-top:auto;font-size:13px;color:var(--mute)}
+.spa{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.spa div{background:var(--alt);border-radius:18px;padding:22px 24px}
+.spa b{display:block;font-size:16px;color:var(--ink);margin-bottom:8px}
+.spa ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.spa li{margin:3px 0}
+.spa .pr{background:var(--ink);color:#c9cde0}
+.spa .pr b{color:#fff}
+.spa .pr p{font-size:14px}
+.spa .pr .btn{margin-top:14px;background:var(--ind)}
+@media(max-width:900px){.spf{grid-template-columns:repeat(2,minmax(0,1fr))}.spc{grid-template-columns:minmax(0,1fr)}.spa{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sp" id="spread">
+  <div class="wrap">
+    <p class="q">“우리 쪽에도 화제 될 만한 소재가 있는데요?”</p>
+    <span class="tag">추가 상품 · 이슈 확산 마케팅</span>
+    <h2>가진 소재가 있다면,<br><em>이슈로 키워</em> 드립니다</h2>
+    <p class="sub">장비사가 가진 바이럴 에셋을 받아, 2040 여성이 모이는 채널에 맞게 다시 만들어 동시에 퍼뜨립니다.</p>
+    <div class="spf">
+      <div><b>에셋 전달</b><p>장비사가 가진 화제성 소재를 공유받습니다.</p></div>
+      <div><b>채널별 재가공</b><p>카드뉴스 · 숏폼 · 커뮤니티 글 형식으로 다시 만듭니다.</p></div>
+      <div><b>동시 확산</b><p>세 채널에 같은 시기에 풀어 이슈 크기를 키웁니다.</p></div>
+      <div><b>반응 리포트</b><p>채널별 조회·댓글·확산 현황을 정리해 드립니다.</p></div>
+    </div>
+    <div class="spc">
+      <article><span class="ic" style="font-size:24px">⌕</span><h3>인스타그램 돋보기</h3><p>소재를 정보형 카드뉴스로 바꿔 탐색 탭에 노출합니다.</p><div class="tg"><span>카드뉴스</span><span>탐색 탭</span></div><button type="button" id="spdot">돋보기 예시 보기 →</button></article>
+      <article><span class="ic">▶</span><h3>유튜브 쇼츠</h3><p>핵심 장면만 짧은 영상으로 재편집해 쇼츠 피드로 퍼뜨립니다.</p><div class="tg"><span>숏폼 재편집</span><span>쇼츠 피드</span></div><p class="nt">숏폼 예시는 미팅 때 보여드립니다</p></article>
+      <article><span class="ic">💬</span><h3>커뮤니티 확산</h3><p>2040 여성 커뮤니티에서 이슈가 대화로 이어지도록 게시글과 반응을 운영합니다.</p><div class="tg"><span>여성시대</span><span>네이트판</span><span>더쿠</span></div><p class="nt">커뮤니티 확산 사례는 미팅 때 보여드립니다</p></article>
+    </div>
+    <div class="spa">
+      <div><b>이런 소재를 확산합니다</b><ul><li>셀럽·인플루언서의 시술 관련 이슈</li><li>신제품 출시 · 도입 병원 확대 소식</li><li>학회 · 연구 등 화제성 있는 정보</li><li>장비사가 이미 보유한 영상 · 이미지 콘텐츠</li></ul></div>
+      <div class="pr"><b>패키지에 추가하는 옵션 상품</b><p>소재와 채널 구성에 따라 별도 견적으로 진행합니다. 의료광고 관련 문구는 발행 전 검수합니다.</p><a class="btn" href="#ask">확산 상담 신청</a></div>
     </div>
   </div>
 </section>
@@ -759,16 +778,12 @@ const linkList=(arr)=>`<div class="md-l">${arr.map(([t,u])=>`<a href="${u}" targ
 const J=[
  {pf:'유튜브',t:'관리 브이로그에서 처음 알게 됨',p:'유튜브 롱폼 브이로그',go:'“이 장비 뭐지?”',
   m:()=>`<p class="md-note">연애 예능 출연진 등 관리 브이로그 예시입니다.</p><div class="md-g">${YT_VIDEO.map(v=>`<iframe src="https://www.youtube-nocookie.com/embed/${v}" height="200" loading="lazy" allowfullscreen title="유튜브 예시"></iframe>`).join('')}</div><p class="h3s" style="margin-top:18px">채널 예시</p>${linkList(YT_CH)}`},
- {pf:'카페',t:'맘카페·뷰티카페에서 실제 반응 확인',p:'커뮤니티 인터랙션',go:'“받아본 사람 있나?”',
-  m:()=>`<p class="md-note">카페 내 질문·후기 흐름 예시 화면입니다.</p><div class="md-mk">${document.querySelector('.nc').outerHTML}</div>`},
- {pf:'블로그',t:'실사용 후기로 통증·가격 확인',p:'네이버 실사용 후기 블로그',go:'“아프진 않나?”',
-  m:()=>`<p class="md-note">댓글이 실제로 달리는 블로그가 핵심입니다. 실사용 시술 후기 예시입니다.</p>${linkList(BLOG.map((u,i)=>['실사용 시술 후기 예시 '+(i+1),u]))}`},
+ {pf:'카페·블로그',t:'실제 반응과 실사용 후기로 통증·가격 확인',p:'커뮤니티 + 네이버 실사용 후기 블로그',go:'“받아본 사람 있나? 아프진 않나?”',
+  m:()=>`<p class="md-note">카페에서 반응을 확인하고, 블로그 후기로 통증·가격을 확인하는 단계입니다.</p><div class="md-mk">${document.querySelector('.nc').outerHTML}</div><p class="h3s" style="margin-top:18px">블로그 후기 예시</p>${linkList(BLOG.map((u,i)=>['실사용 시술 후기 예시 '+(i+1),u]))}`},
  {pf:'돋보기',t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”',
   m:()=>`<p class="md-note">인스타그램 검색 탭에 노출되는 정보형 콘텐츠 예시입니다.</p><div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`},
- {pf:'릴스',t:'릴스 후기와 댓글 반응 확인',p:'실사용 후기 릴스',go:'“다들 어디서 받지?”',
-  m:()=>`<p class="md-note">댓글이 많이 달리는 릴스가 핵심입니다. 릴스 후기 예시입니다.</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
- {pf:'자동 DM',t:'댓글 달면 장비 보유 병원 안내',p:'릴스 자동 DM',go:'“근처에 있네”',
-  m:()=>`<p class="md-note">댓글을 단 고객에게 자동으로 발송되는 DM 예시 화면입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div>`},
+ {pf:'릴스·자동 DM',t:'릴스 댓글 반응 확인 → DM으로 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”',
+  m:()=>`<p class="md-note">댓글이 많이 달리는 릴스와, 댓글을 단 고객에게 자동 발송되는 DM 예시입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div><p class="h3s" style="margin-top:18px">릴스 후기 예시</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
  {pf:'병원',t:'상담 예약 → 병원 매출',p:'장비 도입 문의로 연결',go:'',end:1,
   m:()=>`<p class="md-note">문의가 쌓인 병원은 장비를 다시 찾습니다.</p><div class="md-mk">${document.querySelector('#proof .kk').outerHTML}</div>`}
 ];
@@ -776,7 +791,7 @@ $('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.e
 $('js').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=J[+b.dataset.i];openMd(`STEP ${+b.dataset.i+1} · ${s.pf}`,s.p,s.m())});
 /* 여정 그래프 */
 (()=>{const W=1000,H=260,P=40,n=J.length,x=i=>P+i*(W-2*P)/(n-1);
-const up=[22,34,46,58,70,82,95],dn=[22,15,10,7,5,4,3],y=v=>H-24-v*(H-60)/100;
+const up=[22,42,62,80,95],dn=[22,12,7,4,3],y=v=>H-24-v*(H-60)/100;
 const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
 const area=path(up)+` L${x(n-1)} ${H-24} L${x(0)} ${H-24} Z`;
 let g=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4253a3" stop-opacity=".18"/><stop offset="1" stop-color="#4253a3" stop-opacity="0"/></linearGradient></defs>`;
@@ -794,18 +809,9 @@ if(!RM&&L){pth.style.strokeDasharray=L;pth.style.strokeDashoffset=L;new Intersec
 const gv=[12,14,13,28,41,55,63,72];
 $('bars').innerHTML=gv.map((v,i)=>`<div class="${i>=3?'on':''}"><em>${i>=3?v:''}</em><i data-h="${v/72*100}"></i><span>${i+1}주</span></div>`).join('');
 
-/* 상품별 운영 사례 — 채우기: 상품별 [캠페인명, 품목, 지표1명, 지표1값, 지표2명, 지표2값, 썸네일 URL, 링크] */
-const CASES={'블로그':[[],[],[]],'릴스 + 자동 DM':[[],[],[]],'돋보기':[[],[],[]],'유튜브 롱폼':[[],[],[]],'커뮤니티':[[],[],[]]};
-const renderCases=k=>{$('cx').innerHTML=CASES[k].map(c=>{const [t,it,a,av,b,bv,img,url]=c;const inner=`<div class="th"${img?` style="background-image:url('${img}')"`:''}><span class="pf">${k}</span></div><div class="tx"><b>${t||'운영 사례 업데이트 예정'}</b><span>${it||'품목'}</span><div class="rs"><div><strong>${av||'—'}</strong>${a||'조회수'}</div><div><strong>${bv||'—'}</strong>${b||'댓글'}</div></div></div>`;return `<article class="${t?'':'ph'}">${url?`<a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${inner}</a>`:inner}</article>`}).join('')};
-$('cxt').innerHTML=Object.keys(CASES).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
-$('cxt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cxt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderCases(b.dataset.k)});
-renderCases('블로그');
 
-/* 보유 채널·크리에이터 — 채우기: [이름, 팔로워/구독자, 플랫폼·분야, 프로필 이미지 URL] */
-const OWN=[['','','인스타그램 돋보기',''],['','','SNS 파워페이지',''],['','','유튜브 쇼츠',''],['','','인스타그램 정보 채널','']];
-const CRT=[['','','뷰티',''],['','','라이프',''],['','','육아',''],['','','연애 예능 출연진',''],['','','다이어트·운동',''],['','','웨딩',''],['','','먹방·ASMR',''],['','','패션','']];
-const card=([n,f,c,img])=>`<article class="${n?'':'ph'}"><span class="av"${img?` style="background-image:url('${img}')"`:''}></span><div><b>${n||'업데이트 예정'}</b><span>${c}${f?' · '+f:''}</span></div></article>`;
-$('ownch').innerHTML=OWN.map(card).join('');$('crt').innerHTML=CRT.map(card).join('');
+
+
 
 
 /* 차별점 */
@@ -826,7 +832,7 @@ fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'
 $('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
-const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 채널로 진행하나요?','네이버 실사용 후기 블로그, 인스타그램 실사용 후기 릴스(자동 DM 포함), 인스타그램 돋보기를 섞어 운영합니다. 스타터는 블로그·릴스 2채널에 돋보기 서비스 발행이 더해지고, 그로스부터는 돋보기를 정규 채널로 운영합니다. 유튜브 롱폼·커뮤니티는 별도 옵션으로 추가할 수 있습니다.'],['서비스 발행은 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 와이트라이브 자사 채널에 발행됩니다.']];
+const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['병원 입점 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 채널로 진행하나요?','네이버 실사용 후기 블로그, 인스타그램 실사용 후기 릴스(자동 DM 포함), 인스타그램 돋보기를 섞어 운영합니다. 스타터는 블로그·릴스 2채널에 돋보기 서비스 발행이 더해지고, 그로스부터는 돋보기를 정규 채널로 운영합니다. 유튜브 롱폼·커뮤니티는 별도 옵션으로 추가할 수 있습니다.'],['이슈 확산 마케팅은 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠, 커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 추가 상품입니다. 소재와 채널 구성에 따라 별도 견적으로 진행합니다.'],['서비스 발행은 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 와이트라이브 자사 채널에 발행됩니다.']];
 $('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 브랜드 로고 흐름 (텍스트 임시) */
@@ -852,15 +858,17 @@ setTimeout(()=>{ty.style.display='none';el.classList.add('show');if(el.classList
 
 /* 섹션별 스크롤 등장 */
 if(!RM&&'IntersectionObserver' in window){
-const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.tb2,.dbn>div,.ch3>article,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.lk3,.ask .l>*,.ask .r,.fq details,.eq>*,.bt3>div,.bst';
+const sel='section:not(.hero) .wrap>.q,section:not(.hero) .wrap>.tag,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.why .big,.why .ans,.wy>article,.jg,.jx>div,.pfw>div,.ct,.pd5>article,.us>article,.sf,.tl>div,.pk>article,.fv>div>*,.thg,.lk3,.ask .l>*,.ask .r,.spf>div,.spc>article,.spa>div,.fq details,.eq>*,.bt3>div,.bst';
 const els=[...document.querySelectorAll(sel)];
 els.forEach(el=>{const sib=[...el.parentElement.children].filter(c=>els.includes(c));el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*0.08+'s');el.classList.add('rv')});
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 els.forEach(el=>ro.observe(el));
 }
 
+$('spdot').addEventListener('click',()=>openMd('돋보기 콘텐츠 예시','이슈 확산 · 인스타그램 돋보기',`<div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`));
+
 /* 상단 메뉴 현재 위치 표시 */
-(()=>{const G={journey:['journey','proof'],cases:['cases','network'],diff:['diff','us','process'],package:['package','free']};
+(()=>{const G={journey:['journey','proof'],diff:['diff','us','process'],package:['package','free'],spread:['spread']};
 const links=[...document.querySelectorAll('nav a:not(.btn)')];
 const upd=()=>{const y=innerHeight*0.35;let act=null;
 for(const [k,ids] of Object.entries(G))for(const id of ids){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)act=k}
