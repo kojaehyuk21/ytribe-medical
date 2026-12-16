@@ -182,6 +182,19 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .il .ad2 b{display:block;font-size:15px}
 .il .ad2 s{display:block;font-size:13px;color:#9a9dab;margin-top:6px}
 .il .stp{position:absolute;right:12px;top:12px;border:2px solid #e5484d;color:#e5484d;font-size:12px;font-weight:800;padding:4px 8px;border-radius:8px;transform:rotate(8deg)}
+.il .mp{background:#fff;border:1.5px solid #222;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.il .mp span{font-size:15px}
+.il .hp{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid #e3e5ea;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.il .hp b{font-size:13.5px}.il .hp span{font-size:11px;color:#8a8d96;grid-column:1}
+.il .hp em{grid-row:1/3;grid-column:2;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--ind);border-radius:999px;padding:4px 9px}
+.il .hp em.no{background:#e7e8ec;color:#8a8d96}
+.il .hp.off{opacity:.55}
+.il .ib{background:#fff;border-radius:14px;border:1px solid #e3e5ea;overflow:hidden}
+.il .ibh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:12px;font-weight:800;background:#0b0d12;color:#fff}
+.il .ibh em{font-style:normal;background:var(--ind);border-radius:999px;padding:2px 8px;font-size:11px}
+.il .ibr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:10px 12px;border-top:1px solid #eef0f3}
+.il .ibr b{font-size:13px}.il .ibr span{font-size:11.5px;font-weight:700;color:var(--ind)}
+.il .ibr i{grid-row:1/3;grid-column:2;font-style:normal;font-size:11px;color:#8a8d96;align-self:center}
 .il .cap{font-size:12px;color:#6b6f80;text-align:center}
 @media(max-width:860px){.wy{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -192,27 +205,30 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
     <div class="wy">
       <article>
         <div class="il">
+          <div class="sr ad"><small>광고</small><b>○○ 리프팅 12월 특가 이벤트</b><span>ad.○○clinic.com</span></div>
+          <div class="sr hi"><small>블로그</small><b>○○ 리프팅 3회차, 솔직 사용 후기</b><span>댓글 24 · 공감 61</span></div>
+          <div class="sr"><small>카페</small><b>○○ 받아보신 분 통증 어때요?</b><span>댓글 31</span></div>
+        </div>
+        <div class="tx"><span class="n">01</span><h3>고객은 장비 이름으로 시술을 찾습니다</h3><p>"○○ 리프팅 후기"처럼, 장비 이름이 곧 시술 이름이 됩니다. 후기가 그 이름을 알립니다.</p></div>
+      </article>
+      <article>
+        <div class="il">
           <div class="kt"><div class="hd">○○피부과 실장 단톡</div>
             <div class="m"><small>실장</small>원장님, 이번 주도 ○○ 리프팅 되냐는 문의만 9건이에요</div>
             <div class="m"><small>상담팀</small>인스타 보고 왔다는 분이 많아요</div>
             <div class="m r">장비 업체 미팅 잡아주세요</div></div>
         </div>
-        <div class="tx"><span class="n">01</span><h3>원장님은 고객이 찾는 시술에 투자합니다</h3><p>스펙 설명보다 "그 시술 돼요?" 문의 수가 장비 도입을 결정합니다.</p></div>
+        <div class="tx"><span class="n">02</span><h3>원장님은 고객이 찾는 시술에 투자합니다</h3><p>스펙 설명보다 "그 시술 돼요?" 문의 수가 장비 도입을 결정합니다.</p></div>
       </article>
       <article>
         <div class="il">
-          <div class="sr ad"><small>광고</small><b>○○ 리프팅 12월 특가 이벤트</b><span>ad.○○clinic.com</span></div>
-          <div class="sr hi"><small>블로그</small><b>○○ 리프팅 3회차, 솔직 사용 후기</b><span>댓글 24 · 공감 61</span></div>
-          <div class="sr"><small>카페</small><b>○○ 받아보신 분 통증 어때요?</b><span>댓글 31</span></div>
+          <div class="ib"><div class="ibh">장비사 영업팀 · 도입 문의함<em>신규 3</em></div>
+            <div class="ibr"><b>○○피부과의원</b><span>데모 요청</span><i>방금</i></div>
+            <div class="ibr"><b>□□의원</b><span>견적 요청</span><i>1시간 전</i></div>
+            <div class="ibr"><b>△△클리닉</b><span>도입 상담</span><i>어제</i></div>
+          </div>
         </div>
-        <div class="tx"><span class="n">02</span><h3>소비자는 광고보다 후기를 믿습니다</h3><p>검색 결과에서 클릭이 몰리는 곳은 경험담입니다.</p></div>
-      </article>
-      <article>
-        <div class="il">
-          <div class="ad2"><span class="stp">심의 필요</span><b>○○ 리프팅, 단 1회로</b><s>효과 100% 보장</s><s>부작용 걱정 없는</s><s>전후 비교 사진</s></div>
-          <p class="cap">의료광고는 쓸 수 있는 표현이 제한적입니다</p>
-        </div>
-        <div class="tx"><span class="n">03</span><h3>직접 광고엔 한계가 있습니다</h3><p>제약이 많은 광고 대신, 고객의 대화 속에서 알려야 합니다.</p></div>
+        <div class="tx"><span class="n">03</span><h3>영업 전화가 "도입 문의"로 바뀝니다</h3><p>고객이 먼저 찾는 시술이 되면, 병원이 먼저 장비사에 연락합니다.</p></div>
       </article>
     </div>
   </div>
@@ -310,7 +326,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
   <div class="wrap">
     <p class="q">“그럼 고객은 어디서 우리 장비를 알게 되나요?”</p>
     <span class="tag">고객 구매 여정</span>
-    <h2>처음 본 순간부터 상담 예약까지,<br>모든 길목에 와이트라이브가 있습니다</h2>
+    <h2>고객이 시술을 처음 본 순간부터<br>병원이 장비를 들이기까지</h2>
     <p class="sub">고객은 한 번에 결정하지 않습니다. 단계마다 확신이 필요하고, 확신이 없으면 그 자리에서 떠납니다.</p>
     <div class="jg">
       <svg id="jsv" viewBox="0 0 1000 260" role="img" aria-label="구매 여정별 구매 의향 변화 개념도"></svg>
@@ -362,9 +378,10 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 </style>
 <section id="proof">
   <div class="wrap">
-    <p class="q">“그 댓글이 진짜 병원 문의로 이어져요?”</p>
-    <span class="tag">콘텐츠 → 병원 문의</span>
-    <h2>콘텐츠가 쌓이면,<br>병원 상담창이 바빠집니다</h2>
+    <p class="q">“그게 진짜 장비 판매로 이어져요?”</p>
+    <span class="tag">콘텐츠 → 병원 문의 → 장비 도입</span>
+    <h2>병원 상담창이 바빠지면,<br>장비사 전화가 울립니다</h2>
+    <p class="sub">고객 문의가 쌓인 병원이 장비를 찾습니다. 장비사는 설득 대신 응대를 하게 됩니다.</p>
     <div class="pfw">
       <div class="kk" aria-label="병원 상담 채널 예시">
         <div class="hd">○○피부과 상담 채널</div>
@@ -377,7 +394,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
         <div class="sys">오늘 같은 시술 문의 <b id="kkn">0</b>건</div>
       </div>
       <div class="gr">
-        <h3>시술명 검색·병원 문의 추이</h3>
+        <h3>시술명 검색 · 병원 문의 추이</h3>
         <div class="bars" id="bars"></div>
         <div class="mk"><span><b>■</b> 4주차 콘텐츠 발행 시작</span></div>
       </div>
@@ -784,10 +801,10 @@ const J=[
   m:()=>`<p class="md-note">인스타그램 검색 탭에 노출되는 정보형 콘텐츠 예시입니다.</p><div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`},
  {pf:'릴스·자동 DM',t:'릴스 댓글 반응 확인 → DM으로 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”',
   m:()=>`<p class="md-note">댓글이 많이 달리는 릴스와, 댓글을 단 고객에게 자동 발송되는 DM 예시입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div><p class="h3s" style="margin-top:18px">릴스 후기 예시</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
- {pf:'병원',t:'상담 예약 → 병원 매출',p:'장비 도입 문의로 연결',go:'',end:1,
-  m:()=>`<p class="md-note">문의가 쌓인 병원은 장비를 다시 찾습니다.</p><div class="md-mk">${document.querySelector('#proof .kk').outerHTML}</div>`}
+ {pf:'장비 도입',t:'시술 문의가 쌓인 병원이 장비를 찾음',p:'장비 도입 문의로 연결',go:'',end:1,
+  m:()=>`<p class="md-note">시술 문의가 쌓인 병원은 그 장비를 찾습니다.</p><div class="md-mk">${document.querySelector('#proof .kk').outerHTML}</div>`}
 ];
-$('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span><b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'상담 예약 전환':'▸ '+s.p}</span></button>`).join('');
+$('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span><b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'장비사 매출 전환':'▸ '+s.p}</span></button>`).join('');
 $('js').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=J[+b.dataset.i];openMd(`STEP ${+b.dataset.i+1} · ${s.pf}`,s.p,s.m())});
 /* 여정 그래프 */
 (()=>{const W=1000,H=260,P=40,n=J.length,x=i=>P+i*(W-2*P)/(n-1);
@@ -799,7 +816,7 @@ g+=`<line x1="${P}" x2="${W-P}" y1="${H-24}" y2="${H-24}" stroke="#e4e6ef"/>`;
 g+=`<path d="${area}" fill="url(#ga)"/><path d="${path(dn)}" fill="none" stroke="#c9ccd6" stroke-width="3" stroke-dasharray="6 6"/>`;
 g+=`<path id="jup" d="${path(up)}" fill="none" stroke="#4253a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 up.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="#fff" stroke="#4253a3" stroke-width="3"/><text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#7c8096">${J[i].pf}</text>`;if(i>0&&i<n-1)g+=`<text x="${(x(i-1)+x(i))/2}" y="${y((up[i-1]+up[i])/2)-14}" text-anchor="middle" font-size="11" font-weight="800" fill="#4253a3">이탈 방지</text>`});
-g+=`<text x="${x(n-1)-10}" y="${y(95)-16}" text-anchor="end" font-size="14" font-weight="800" fill="#0b0d12">상담 예약</text>`;
+g+=`<text x="${x(n-1)-10}" y="${y(95)-16}" text-anchor="end" font-size="14" font-weight="800" fill="#0b0d12">장비 도입</text>`;
 $('jsv').innerHTML=g;
 const pth=$('jup'),L=pth.getTotalLength?pth.getTotalLength():0;
 if(!RM&&L){pth.style.strokeDasharray=L;pth.style.strokeDashoffset=L;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pth.style.transition='stroke-dashoffset 1.8s ease';pth.style.strokeDashoffset=0;o.disconnect()}},{threshold:.4}).observe($('jsv'))}
