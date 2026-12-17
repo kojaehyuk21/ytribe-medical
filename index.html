@@ -295,6 +295,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .js .no{font-size:12px;font-weight:800;color:var(--mute)}
 .js .pf{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:3px 9px;align-self:flex-start}
 .js b{font-size:15px;color:var(--ink);line-height:1.35}
+.js .jk{display:flex;gap:4px;flex-wrap:wrap}.js .jk i{font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;color:var(--ind);background:#eef0f8}.js .jk i.b{color:var(--ink);background:#eceef2}
 .js .pd{font-size:12px;font-weight:700;color:var(--ind);margin-top:auto}
 .js .go{font-size:12px;color:var(--mute)}
 .js button.end{background:var(--ind);border-color:var(--ind)}
@@ -333,7 +334,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
       <div class="lg"><span><i style="background:var(--ind)"></i>와이트라이브 콘텐츠가 있을 때</span><span><i style="background:#c9ccd6"></i>후기·정보가 없을 때 (이탈)</span><span>· 개념도</span></div>
       <div class="js" id="js"></div>
     </div>
-    <p class="ex" style="margin-top:12px">단계를 누르면 예시 콘텐츠를 볼 수 있습니다 · 예시 콘텐츠는 상품 이해를 위한 참고 자료입니다</p>
+    <p class="ex" style="margin-top:12px">A 후기 시딩 · B 이슈 확산 패키지가 단계를 나눠 맡습니다 · 단계를 누르면 예시 콘텐츠를 볼 수 있습니다 · 예시 콘텐츠는 상품 이해를 위한 참고 자료입니다</p>
     <div class="jx">
       <div><b>단계 사이마다 이탈 방지 콘텐츠</b><p>궁금증이 생기는 순간마다 다음 단계로 넘어갈 근거를 미리 깔아둡니다.</p></div>
       <div><b>마지막은 댓글 → 자동 DM → 상담</b><p>릴스에 댓글을 단 고객에게 장비 보유 병원 정보를 바로 보내, 문의로 연결합니다.</p></div>
@@ -541,19 +542,57 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .pk li{padding:10px 0;border-bottom:1px solid var(--line)}
 .pk li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
 .pk .btn{margin-top:auto}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.kpi a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--alt);border:1.5px solid transparent;border-radius:18px;padding:20px 20px 18px;transition:border-color .2s,transform .2s}
+.kpi a:hover,.kpi a:focus-visible{border-color:var(--ind);transform:translateY(-3px)}
+.kpi small{font-size:12px;font-weight:800;color:var(--mute)}
+.kpi b{font-size:17px;line-height:1.4}
+.kpi span{margin-top:auto;font-size:14px;font-weight:800;color:var(--ind)}
+.kpih{font-size:14px;font-weight:800;color:var(--ink);margin:0}
+.pkh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}
+.pkh h3{margin:0;font-size:24px}
+.pkh p{margin:0;font-size:15px;color:var(--mute)}
+.pkh .lb{font-size:12px;font-weight:800;color:#fff;background:var(--ind);border-radius:999px;padding:4px 10px;align-self:center}
+.pkh .lb.b{background:var(--ink)}
+.pk2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.pk2>div{border:1.5px solid var(--line);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.pk2 ul{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
+.pk2 li{padding:10px 0;border-bottom:1px solid var(--line)}
+.pk2 li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
+.pk2 .ff{background:var(--ink);border-color:var(--ink);color:#c9cde0}
+.pk2 .ff b{color:#fff;font-size:20px}
+.pk2 .ff p{margin:0;font-size:15px}
+.pk2 .ff .eq{font-size:15px;font-weight:800;color:var(--cream)}
+.pk2 .btn{margin-top:auto;align-self:flex-start}
+.pk2 .ff .btn{background:var(--ind)}
+@media(max-width:860px){.kpi,.pk2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr);gap:22px}}
 </style>
 <section id="package">
   <div class="wrap">
-    <p class="q">“그래서, 얼마예요?”</p>
+    <p class="q">“그래서, 우리는 뭘 하면 돼요?”</p>
     <span class="tag">패키지</span>
-    <h2>블로그 · 릴스 · 돋보기,<br>예산에 맞춰 구성합니다</h2>
-    <div class="pk">
-      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">검색·릴스 반응부터 확보</p><ul><li>네이버 실사용 후기 블로그</li><li>인스타 실사용 후기 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
-      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">돋보기 정규 운영까지 3채널</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>블로그·릴스 인원 확대</li><li>돋보기 발행량 확대</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
-      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 돋보기</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
+    <h2>목표에 따라,<br>두 가지 패키지로 나눴습니다</h2>
+    <p class="sub">하나만 골라도 되고, 둘을 합쳐 풀퍼널로 진행해도 됩니다.</p>
+    <div class="kpi">
+      <a href="#seed"><small>목표 KPI · 후기 수 · 댓글 · 문의</small><b>장비 이름으로 검색해도<br>후기가 거의 없어요</b><span>후기 시딩 패키지 →</span></a>
+      <a href="#spread"><small>목표 KPI · 조회 · 도달 · 화제성</small><b>알리고 싶은 소재가<br>이미 있어요</b><span>이슈 확산 패키지 →</span></a>
+      <a href="#full"><small>목표 KPI · 인지도 + 문의 모두</small><b>출시 시즌이라<br>한 번에 크게 가야 해요</b><span>풀퍼널 (시딩 + 확산) →</span></a>
     </div>
-    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정 · 유튜브 롱폼·커뮤니티는 별도 옵션</p>
+
+    <div class="pkh" id="seed"><span class="lb">A</span><h3>후기 시딩 패키지</h3><p>크리에이터 실사용 후기를 심어, 고객 문의를 만듭니다</p></div>
+    <div class="pk">
+      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">블로그·릴스 후기부터 확보</p><ul><li>네이버 실사용 후기 블로그</li><li>인스타 실사용 후기 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
+      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">유튜브 롱폼까지 후기 채널 확장</p><ul><li>블로그 · 릴스 + 자동 DM</li><li>유튜브 롱폼 관리 브이로그</li><li>블로그·릴스 인원 확대</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
+      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 유튜브 롱폼</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
+    </div>
+
+    <div class="pkh"><span class="lb b">B</span><h3>이슈 확산 패키지</h3><p>장비사가 가진 소재를 와이트라이브 채널로 크게 퍼뜨립니다</p></div>
+    <div class="pk2">
+      <div><ul><li>인스타그램 돋보기</li><li>카페 · 커뮤니티 (여성시대 · 네이트판 · 더쿠)</li><li>유튜브 쇼츠 유틸 채널</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#spread">구성 자세히 보기 ↓</a></div>
+      <div class="ff" id="full"><span class="eq">A + B</span><b>풀퍼널</b><p>후기 시딩과 이슈 확산을 같은 시기에 운영해, 화제성과 문의를 함께 만듭니다. 런칭 시즌에 추천합니다.</p><a class="btn" href="#ask">풀퍼널 상담</a></div>
+    </div>
+    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정 · 두 패키지를 함께 진행해도 돋보기 서비스 발행은 1회 적용</p>
   </div>
 </section>
 <style>
@@ -639,7 +678,7 @@ footer img{height:20px}
     <p class="q qd">“패키지 외에 더 받을 수 있는 게 있나요?”</p>
     <div class="fv">
       <div>
-        <span class="tag" style="color:var(--cream)">모든 패키지 · 돋보기 서비스 발행</span>
+        <span class="tag" style="color:var(--cream)">후기 시딩 · 이슈 확산 공통 · 서비스 발행</span>
         <h2>인스타그램 돋보기,<br><em>575만 원 상당</em>을 서비스로 발행합니다</h2>
         <div class="fx">
           <div><b class="num">5<small>건</small></b><span>컨셉 콘텐츠 제작</span></div>
@@ -696,7 +735,7 @@ footer img{height:20px}
 <section class="sp" id="spread">
   <div class="wrap">
     <p class="q">“우리 쪽에도 화제 될 만한 소재가 있는데요?”</p>
-    <span class="tag">추가 상품 · 이슈 확산 마케팅</span>
+    <span class="tag">B · 이슈 확산 패키지</span>
     <h2>가진 소재가 있다면,<br><em>이슈로 키워</em> 드립니다</h2>
     <p class="sub">장비사가 가진 바이럴 에셋을 받아, 2040 여성이 모이는 채널에 맞게 다시 만들어 동시에 퍼뜨립니다.</p>
     <div class="spf">
@@ -707,12 +746,12 @@ footer img{height:20px}
     </div>
     <div class="spc">
       <article><span class="ic" style="font-size:24px">⌕</span><h3>인스타그램 돋보기</h3><p>소재를 정보형 카드뉴스로 바꿔 탐색 탭에 노출합니다.</p><div class="tg"><span>카드뉴스</span><span>탐색 탭</span></div><button type="button" id="spdot">돋보기 예시 보기 →</button></article>
-      <article><span class="ic">▶</span><h3>유튜브 쇼츠</h3><p>핵심 장면만 짧은 영상으로 재편집해 쇼츠 피드로 퍼뜨립니다.</p><div class="tg"><span>숏폼 재편집</span><span>쇼츠 피드</span></div><p class="nt">숏폼 예시는 미팅 때 보여드립니다</p></article>
-      <article><span class="ic">💬</span><h3>커뮤니티 확산</h3><p>2040 여성 커뮤니티에서 이슈가 대화로 이어지도록 게시글과 반응을 운영합니다.</p><div class="tg"><span>여성시대</span><span>네이트판</span><span>더쿠</span></div><p class="nt">커뮤니티 확산 사례는 미팅 때 보여드립니다</p></article>
+      <article><span class="ic">▶</span><h3>유튜브 쇼츠 유틸 채널</h3><p>핵심 장면만 짧은 영상으로 재편집해 유틸 채널 쇼츠로 퍼뜨립니다.</p><div class="tg"><span>숏폼 재편집</span><span>유틸 채널</span></div><p class="nt">숏폼 예시는 미팅 때 보여드립니다</p></article>
+      <article><span class="ic">💬</span><h3>카페 · 커뮤니티</h3><p>2040 여성 카페·커뮤니티에서 이슈가 대화로 이어지도록 게시글과 반응을 운영합니다.</p><div class="tg"><span>여성시대</span><span>네이트판</span><span>더쿠</span></div><p class="nt">커뮤니티 확산 사례는 미팅 때 보여드립니다</p></article>
     </div>
     <div class="spa">
       <div><b>이런 소재를 확산합니다</b><ul><li>셀럽·인플루언서의 시술 관련 이슈</li><li>신제품 출시 · 도입 병원 확대 소식</li><li>학회 · 연구 등 화제성 있는 정보</li><li>장비사가 이미 보유한 영상 · 이미지 콘텐츠</li></ul></div>
-      <div class="pr"><b>패키지에 추가하는 옵션 상품</b><p>소재와 채널 구성에 따라 별도 견적으로 진행합니다. 의료광고 관련 문구는 발행 전 검수합니다.</p><a class="btn" href="#ask">확산 상담 신청</a></div>
+      <div class="pr"><b>단독으로도, 후기 시딩과 함께도</b><p>이슈 확산만 진행하거나, 후기 시딩과 묶어 풀퍼널로 진행할 수 있습니다. 의료광고 관련 문구는 발행 전 검수합니다.</p><a class="btn" href="#ask">확산 상담 신청</a></div>
     </div>
   </div>
 </section>
@@ -755,7 +794,7 @@ footer img{height:20px}
 
 
 <footer><div class="wrap"><img src="logo-white.png" alt="ytribe"><span>© 2026 ytribe</span></div></footer>
-<div class="sticky" id="stk"><span>모든 패키지에 돋보기 575만 원 상당 서비스 발행 포함</span><a class="btn" href="#ask">상담 신청하기</a></div>
+<div class="sticky" id="stk"><span>후기 시딩 · 이슈 확산 모든 패키지에 돋보기 575만 원 상당 서비스 발행</span><a class="btn" href="#ask">상담 신청하기</a></div>
 
 <script>
 {
@@ -796,18 +835,18 @@ const linkList=(arr)=>`<div class="md-l">${arr.map(([t,u])=>`<a href="${u}" targ
 
 /* 구매 여정 */
 const J=[
- {pf:'유튜브',t:'관리 브이로그에서 처음 알게 됨',p:'유튜브 롱폼 브이로그',go:'“이 장비 뭐지?”',
+ {pf:'유튜브',k:['A'],t:'관리 브이로그에서 처음 알게 됨',p:'유튜브 롱폼 브이로그',go:'“이 장비 뭐지?”',
   m:()=>`<p class="md-note">연애 예능 출연진 등 관리 브이로그 예시입니다.</p><div class="md-g">${YT_VIDEO.map(v=>`<iframe src="https://www.youtube-nocookie.com/embed/${v}" height="200" loading="lazy" allowfullscreen title="유튜브 예시"></iframe>`).join('')}</div><p class="h3s" style="margin-top:18px">채널 예시</p>${linkList(YT_CH)}`},
- {pf:'카페·블로그',t:'실제 반응과 실사용 후기로 통증·가격 확인',p:'커뮤니티 + 네이버 실사용 후기 블로그',go:'“받아본 사람 있나? 아프진 않나?”',
+ {pf:'카페·블로그',k:['A','B'],t:'실제 반응과 실사용 후기로 통증·가격 확인',p:'커뮤니티 + 네이버 실사용 후기 블로그',go:'“받아본 사람 있나? 아프진 않나?”',
   m:()=>`<p class="md-note">카페에서 반응을 확인하고, 블로그 후기로 통증·가격을 확인하는 단계입니다.</p><div class="md-mk">${document.querySelector('.nc').outerHTML}</div><p class="h3s" style="margin-top:18px">블로그 후기 예시</p>${linkList(BLOG.map((u,i)=>['실사용 시술 후기 예시 '+(i+1),u]))}`},
- {pf:'돋보기',t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”',
+ {pf:'돋보기',k:['B'],t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”',
   m:()=>`<p class="md-note">인스타그램 검색 탭에 노출되는 정보형 콘텐츠 예시입니다.</p><div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`},
- {pf:'릴스·자동 DM',t:'릴스 댓글 반응 확인 → DM으로 장비 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”',
+ {pf:'릴스·자동 DM',k:['A'],t:'릴스 댓글 반응 확인 → DM으로 장비 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”',
   m:()=>`<p class="md-note">댓글이 많이 달리는 릴스와, 댓글을 단 고객에게 자동 발송되는 DM 예시입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div><p class="h3s" style="margin-top:18px">릴스 후기 예시</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
  {pf:'장비 도입',t:'시술 문의가 쌓인 병원이 장비를 찾음',p:'장비 도입 문의로 연결',go:'',end:1,
   m:()=>`<p class="md-note">시술 문의가 쌓인 병원은 그 장비를 찾습니다.</p><div class="md-mk">${document.querySelector('#proof .kk').outerHTML}</div>`}
 ];
-$('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span><b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'장비사 매출 전환':'▸ '+s.p}</span></button>`).join('');
+$('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span>${s.k?`<span class="jk">${s.k.map(k=>k=='A'?'<i>A 후기 시딩</i>':'<i class="b">B 이슈 확산</i>').join('')}</span>`:''}<b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'장비사 매출 전환':'▸ '+s.p}</span></button>`).join('');
 $('js').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=J[+b.dataset.i];openMd(`STEP ${+b.dataset.i+1} · ${s.pf}`,s.p,s.m())});
 /* 여정 그래프 */
 (()=>{const W=1000,H=260,P=40,n=J.length,x=i=>P+i*(W-2*P)/(n-1);
@@ -841,7 +880,7 @@ const pd=[['블로그','소통이 살아 있는 블로거만','이웃 반응과 
 $('pd5').innerHTML=pd.map(([a,b,c])=>`<article><span class="pf">${a}</span><h3>${b}</h3><p>${c}</p></article>`).join('');
 
 /* 진행 프로세스 */
-const tl=[['STEP 1','킥오프',['장비 소구점 정리','고객 여정 설계']],['STEP 2','크리에이터 셀렉',['후보 리스트 공유 · 확정','비밀유지 계약 · 시술 이력 확인']],['STEP 3','콘텐츠 발행',['블로그 · 릴스 · 돋보기','발행 전 문구 검수']],['STEP 4','확산·전환',['돋보기 서비스 발행','댓글 자동 DM 운영']],['STEP 5','리포트',['데일리 시트 공유','결과 보고서 · 영업 자료']]];
+const tl=[['STEP 1','킥오프',['장비 소구점 정리','고객 여정 설계']],['STEP 2','크리에이터 셀렉',['후보 리스트 공유 · 확정','비밀유지 계약 · 시술 이력 확인']],['STEP 3','콘텐츠 발행',['후기 시딩 · 이슈 확산 발행','발행 전 문구 검수']],['STEP 4','확산·전환',['돋보기 서비스 발행','댓글 자동 DM 운영']],['STEP 5','리포트',['데일리 시트 공유','결과 보고서 · 영업 자료']]];
 $('tl').innerHTML=tl.map(([w,h,l],i)=>`<div><span class="w">${i+1}</span><small>${w}</small><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 /* 돋보기 서비스 발행 썸네일 */
@@ -852,7 +891,7 @@ fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'
 $('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
-const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['장비 도입 병원 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 채널로 진행하나요?','네이버 실사용 후기 블로그, 인스타그램 실사용 후기 릴스(자동 DM 포함), 인스타그램 돋보기를 섞어 운영합니다. 스타터는 블로그·릴스 2채널에 돋보기 서비스 발행이 더해지고, 그로스부터는 돋보기를 정규 채널로 운영합니다. 유튜브 롱폼·커뮤니티는 별도 옵션으로 추가할 수 있습니다.'],['이슈 확산 마케팅은 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠, 커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 추가 상품입니다. 소재와 채널 구성에 따라 별도 견적으로 진행합니다.'],['서비스 발행은 어떻게 되나요?','모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 와이트라이브 자사 채널에 발행됩니다.']];
+const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['장비 도입 병원 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 패키지를 골라야 하나요?','후기와 문의가 부족하면 후기 시딩, 알리고 싶은 소재가 있으면 이슈 확산, 출시 시즌처럼 둘 다 필요하면 두 패키지를 합친 풀퍼널을 추천합니다.'],['어떤 채널로 진행하나요?','후기 시딩은 네이버 실사용 후기 블로그와 인스타그램 실사용 후기 릴스(자동 DM 포함)로 운영하고, 그로스부터 유튜브 롱폼이 더해집니다. 이슈 확산은 인스타그램 돋보기, 카페·커뮤니티, 유튜브 쇼츠 유틸 채널로 운영합니다.'],['이슈 확산 패키지는 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠 유틸 채널, 카페·커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 패키지입니다. 단독으로도, 후기 시딩과 함께도 진행할 수 있습니다.'],['서비스 발행은 어떻게 되나요?','후기 시딩·이슈 확산 모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 두 패키지를 함께 진행해도 1회 적용되며, 와이트라이브 자사 채널에 발행됩니다.']];
 $('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 브랜드 로고 흐름 (텍스트 임시) */
