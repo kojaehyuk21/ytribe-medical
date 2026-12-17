@@ -542,6 +542,18 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .pk li{padding:10px 0;border-bottom:1px solid var(--line)}
 .pk li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
 .pk .btn{margin-top:auto}
+.pk li{display:flex;justify-content:space-between;gap:10px}
+.pk li span{flex:1}
+.pk li em{font-style:normal;font-weight:800;color:var(--ind);white-space:nowrap}
+.pk li.off{color:#b4b7c4}
+.pk li.off::before{content:"–";color:#c9ccd6}
+.pk li.off em{color:#b4b7c4}
+.pk .pr.qt{font-size:28px;padding:6px 0}
+.fullb{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;background:var(--ink);color:#c9cde0;border-radius:22px;padding:28px 30px}
+.fullb b{display:block;color:#fff;font-size:20px;margin:4px 0 6px}
+.fullb p{margin:0;font-size:15px}
+.fullb .eq{font-size:14px;font-weight:800;color:var(--cream)}
+.fullb .btn{background:var(--ind)}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
 .kpi a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--alt);border:1.5px solid transparent;border-radius:18px;padding:20px 20px 18px;transition:border-color .2s,transform .2s}
 .kpi a:hover,.kpi a:focus-visible{border-color:var(--ind);transform:translateY(-3px)}
@@ -554,19 +566,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .pkh p{margin:0;font-size:15px;color:var(--mute)}
 .pkh .lb{font-size:12px;font-weight:800;color:#fff;background:var(--ind);border-radius:999px;padding:4px 10px;align-self:center}
 .pkh .lb.b{background:var(--ink)}
-.pk2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:22px}
-.pk2>div{border:1.5px solid var(--line);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:14px}
-.pk2 ul{margin:0;padding:0;list-style:none;font-size:15px;border-top:1px solid var(--line)}
-.pk2 li{padding:10px 0;border-bottom:1px solid var(--line)}
-.pk2 li::before{content:"✓";color:var(--ind);font-weight:800;margin-right:8px}
-.pk2 .ff{background:var(--ink);border-color:var(--ink);color:#c9cde0}
-.pk2 .ff b{color:#fff;font-size:20px}
-.pk2 .ff p{margin:0;font-size:15px}
-.pk2 .ff .eq{font-size:15px;font-weight:800;color:var(--cream)}
-.pk2 .btn{margin-top:auto;align-self:flex-start}
-.pk2 .ff .btn{background:var(--ind)}
-@media(max-width:860px){.kpi,.pk2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.pk{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:860px){.kpi,.pk{grid-template-columns:minmax(0,1fr)}.pk{gap:22px}.fullb{padding:24px 22px}}
 </style>
 <section id="package">
   <div class="wrap">
@@ -576,23 +576,18 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
     <p class="sub">하나만 골라도 되고, 둘을 합쳐 풀퍼널로 진행해도 됩니다.</p>
     <div class="kpi">
       <a href="#seed"><small>목표 KPI · 후기 수 · 댓글 · 문의</small><b>장비 이름으로 검색해도<br>후기가 거의 없어요</b><span>후기 시딩 패키지 →</span></a>
-      <a href="#spread"><small>목표 KPI · 조회 · 도달 · 화제성</small><b>알리고 싶은 소재가<br>이미 있어요</b><span>이슈 확산 패키지 →</span></a>
-      <a href="#full"><small>목표 KPI · 인지도 + 문의 모두</small><b>출시 시즌이라<br>한 번에 크게 가야 해요</b><span>풀퍼널 (시딩 + 확산) →</span></a>
+      <a href="#issue"><small>목표 KPI · 조회 · 도달 · 화제성</small><b>알리고 싶은 소재가<br>이미 있어요</b><span>이슈 확산 패키지 →</span></a>
+      <a href="#full"><small>목표 KPI · 인지도 + 문의 모두</small><b>인지도와 문의,<br>둘 다 필요해요</b><span>풀퍼널 (시딩 + 확산) →</span></a>
     </div>
 
     <div class="pkh" id="seed"><span class="lb">A</span><h3>후기 시딩 패키지</h3><p>크리에이터 실사용 후기를 심어, 고객 문의를 만듭니다</p></div>
-    <div class="pk">
-      <article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">블로그·릴스 후기부터 확보</p><ul><li>네이버 실사용 후기 블로그</li><li>인스타 실사용 후기 릴스 + 자동 DM</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">스타터 상담</a></article>
-      <article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">유튜브 롱폼까지 후기 채널 확장</p><ul><li>블로그 · 릴스 + 자동 DM</li><li>유튜브 롱폼 관리 브이로그</li><li>블로그·릴스 인원 확대</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn" href="#ask">그로스 상담</a></article>
-      <article><div class="nm">런칭</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">출시 시즌 집중 운영</p><ul><li>블로그 · 릴스 + 자동 DM · 유튜브 롱폼</li><li>채널별 최대 인원 편성</li><li>발행 일정 집중 배치</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#ask">런칭 상담</a></article>
-    </div>
+    <div class="pk"><article><div class="nm">스타터</div><div class="pr num">1,000<small>만 원~</small></div><p class="ds">블로그·릴스 후기부터 깔기</p><ul><li><span>네이버 실사용 후기 블로그</span><em>기본</em></li><li><span>인스타 실사용 후기 릴스 + 자동 DM</span><em>기본</em></li><li class="off"><span>유튜브 롱폼 관리 브이로그</span><em>미포함</em></li><li><span>발행 일정</span><em>순차</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn ind" href="#ask">스타터 상담</a></article><article class="hot"><span class="bd">BEST · 가장 많이 선택</span><div class="nm">그로스</div><div class="pr num">3,000<small>만 원~</small></div><p class="ds">롱폼까지 후기 3채널</p><ul><li><span>네이버 실사용 후기 블로그</span><em>확대</em></li><li><span>인스타 실사용 후기 릴스 + 자동 DM</span><em>확대</em></li><li><span>유튜브 롱폼 관리 브이로그</span><em></em></li><li><span>발행 일정</span><em>순차</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn" href="#ask">그로스 상담</a></article><article><div class="nm">부스트</div><div class="pr num">5,000<small>만 원~</small></div><p class="ds">최대 인원으로 빠른 인지도 형성</p><ul><li><span>네이버 실사용 후기 블로그</span><em>최대</em></li><li><span>인스타 실사용 후기 릴스 + 자동 DM</span><em>최대</em></li><li><span>유튜브 롱폼 관리 브이로그</span><em></em></li><li><span>발행 일정</span><em>집중 배치</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn ind" href="#ask">부스트 상담</a></article></div>
 
-    <div class="pkh"><span class="lb b">B</span><h3>이슈 확산 패키지</h3><p>장비사가 가진 소재를 와이트라이브 채널로 크게 퍼뜨립니다</p></div>
-    <div class="pk2">
-      <div><ul><li>인스타그램 돋보기</li><li>카페 · 커뮤니티 (여성시대 · 네이트판 · 더쿠)</li><li>유튜브 쇼츠 유틸 채널</li><li><b style="color:var(--ind)">돋보기 서비스 발행</b> (575만 원 상당)</li></ul><a class="btn ind" href="#spread">구성 자세히 보기 ↓</a></div>
-      <div class="ff" id="full"><span class="eq">A + B</span><b>풀퍼널</b><p>후기 시딩과 이슈 확산을 같은 시기에 운영해, 화제성과 문의를 함께 만듭니다. 런칭 시즌에 추천합니다.</p><a class="btn" href="#ask">풀퍼널 상담</a></div>
-    </div>
-    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정 · 두 패키지를 함께 진행해도 돋보기 서비스 발행은 1회 적용</p>
+    <div class="pkh" id="issue"><span class="lb b">B</span><h3>이슈 확산 패키지</h3><p>장비사가 가진 소재를 와이트라이브 채널로 크게 퍼뜨립니다 · <a href="#spread" style="color:var(--ind);font-weight:700">구성 자세히 ↓</a></p></div>
+    <div class="pk"><article><div class="nm">스타터</div><div class="pr qt">견적 상담</div><p class="ds">돋보기·커뮤니티로 소재 반응 확인</p><ul><li><span>인스타그램 돋보기</span><em>기본</em></li><li><span>카페 · 커뮤니티</span><em>기본</em></li><li class="off"><span>유튜브 쇼츠 유틸 채널</span><em>미포함</em></li><li><span>확산 일정</span><em>순차</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn ind" href="#ask">스타터 상담</a></article><article><div class="nm">그로스</div><div class="pr qt">견적 상담</div><p class="ds">쇼츠까지 확산 3채널</p><ul><li><span>인스타그램 돋보기</span><em>확대</em></li><li><span>카페 · 커뮤니티</span><em>확대</em></li><li><span>유튜브 쇼츠 유틸 채널</span><em></em></li><li><span>확산 일정</span><em>순차</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn ind" href="#ask">그로스 상담</a></article><article><div class="nm">부스트</div><div class="pr qt">견적 상담</div><p class="ds">3채널 동시 확산으로 빠른 인지도 형성</p><ul><li><span>인스타그램 돋보기</span><em>최대</em></li><li><span>카페 · 커뮤니티</span><em>최대</em></li><li><span>유튜브 쇼츠 유틸 채널</span><em></em></li><li><span>확산 일정</span><em>3채널 동시</em></li><li><span><b style="color:var(--ind)">돋보기 서비스 발행</b></span><em>575만 원 상당</em></li></ul><a class="btn ind" href="#ask">부스트 상담</a></article></div>
+
+    <div class="fullb" id="full"><div><span class="eq">A + B · 풀퍼널</span><b>후기 시딩과 이슈 확산을 함께</b><p>같은 등급끼리 묶어 같은 시기에 운영합니다. 화제성과 문의가 모두 필요할 때 추천합니다.</p></div><a class="btn" href="#ask">풀퍼널 상담</a></div>
+    <p class="ex" style="margin-top:14px">VAT 별도 · 인원 구성에 따라 내용이 달라지며, 인플루언서 셀렉 후 최종 견적 확정 · 두 패키지를 함께 진행해도 돋보기 서비스 발행은 1회 적용 · 운영 사례는 미팅 때 대면으로 안내드립니다</p>
   </div>
 </section>
 <style>
@@ -741,7 +736,7 @@ footer img{height:20px}
     <div class="spf">
       <div><b>에셋 전달</b><p>장비사가 가진 화제성 소재를 공유받습니다.</p></div>
       <div><b>채널별 재가공</b><p>카드뉴스 · 숏폼 · 커뮤니티 글 형식으로 다시 만듭니다.</p></div>
-      <div><b>동시 확산</b><p>세 채널에 같은 시기에 풀어 이슈 크기를 키웁니다.</p></div>
+      <div><b>채널 확산</b><p>등급에 맞춰 채널별로 풀어 이슈 크기를 키웁니다.</p></div>
       <div><b>반응 리포트</b><p>채널별 조회·댓글·확산 현황을 정리해 드립니다.</p></div>
     </div>
     <div class="spc">
@@ -891,7 +886,7 @@ fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'
 $('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
-const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['장비 도입 병원 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 패키지를 골라야 하나요?','후기와 문의가 부족하면 후기 시딩, 알리고 싶은 소재가 있으면 이슈 확산, 출시 시즌처럼 둘 다 필요하면 두 패키지를 합친 풀퍼널을 추천합니다.'],['어떤 채널로 진행하나요?','후기 시딩은 네이버 실사용 후기 블로그와 인스타그램 실사용 후기 릴스(자동 DM 포함)로 운영하고, 그로스부터 유튜브 롱폼이 더해집니다. 이슈 확산은 인스타그램 돋보기, 카페·커뮤니티, 유튜브 쇼츠 유틸 채널로 운영합니다.'],['이슈 확산 패키지는 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠 유틸 채널, 카페·커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 패키지입니다. 단독으로도, 후기 시딩과 함께도 진행할 수 있습니다.'],['서비스 발행은 어떻게 되나요?','후기 시딩·이슈 확산 모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 두 패키지를 함께 진행해도 1회 적용되며, 와이트라이브 자사 채널에 발행됩니다.']];
+const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['장비 도입 병원 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['운영 사례를 볼 수 있나요?','운영 사례는 미팅 때 대면으로 안내드립니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 패키지를 골라야 하나요?','후기와 문의가 부족하면 후기 시딩, 알리고 싶은 소재가 있으면 이슈 확산, 인지도와 문의가 모두 필요하면 두 패키지를 합친 풀퍼널을 추천합니다. 빠른 인지도 형성이 목표라면 부스트 등급을 추천합니다.'],['어떤 채널로 진행하나요?','후기 시딩은 네이버 실사용 후기 블로그와 인스타그램 실사용 후기 릴스(자동 DM 포함)로 운영하고, 그로스부터 유튜브 롱폼이 더해집니다. 이슈 확산은 인스타그램 돋보기와 카페·커뮤니티로 운영하고, 그로스부터 유튜브 쇼츠 유틸 채널이 더해집니다. 두 패키지 모두 스타터·그로스·부스트 3단계입니다.'],['이슈 확산 패키지는 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠 유틸 채널, 카페·커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 패키지입니다. 단독으로도, 후기 시딩과 함께도 진행할 수 있습니다.'],['서비스 발행은 어떻게 되나요?','후기 시딩·이슈 확산 모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 두 패키지를 함께 진행해도 1회 적용되며, 와이트라이브 자사 채널에 발행됩니다.']];
 $('fq').innerHTML=fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* 브랜드 로고 흐름 (텍스트 임시) */
