@@ -452,7 +452,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .ct td.n{color:var(--mute)}
 .ct td.y{background:#f2f4fb;font-weight:700;color:var(--ind)}
 .ct tr:last-child td{border-bottom:0}
-.pd5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.pd5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .pd5 article{border:1px solid var(--line);border-radius:18px;padding:22px 18px}
 .pd5 .pf{font-size:12px;font-weight:800;color:var(--ind)}
 .pd5 h3{font-size:17px;margin:8px 0;line-height:1.35}
@@ -487,14 +487,14 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 
 <section id="diff">
   <div class="wrap">
-    <p class="q">“다른 대행사도 체험단 하던데요?”</p>
+    <p class="q">“바이럴 대행사는 많잖아요?”</p>
     <span class="tag">차별점</span>
-    <h2>같은 상품 이름,<br>다른 운영 방식</h2>
+    <h2>채널 하나가 아니라,<br>장비가 팔리는 흐름을 맡습니다</h2>
     <div class="ct"><table>
       <thead><tr><th>구분</th><th>일반 대행사</th><th class="y">와이트라이브</th></tr></thead>
       <tbody id="ctb"></tbody>
     </table></div>
-    <p class="h3s">상품별 차별점</p>
+    <p class="h3s">채널별 차별점 · A 후기 시딩 / B 이슈 확산</p>
     <div class="pd5" id="pd5"></div>
   </div>
 </section>
@@ -905,9 +905,9 @@ $('bars').innerHTML=gv.map((v,i)=>`<div class="${i>=3?'on':''}"><em>${i>=3?v:''}
 
 
 /* 차별점 */
-const cp=[['설계 단위','상품 하나씩 판매','고객 여정 전체를 보고 빈칸을 채움'],['크리에이터 선별','팔로워 수 위주','댓글·반응이 실제로 나오는 계정 위주'],['채널','외부 매체 구매','자사 운영 채널 + 크리에이터 DB 직접 보유'],['전환 장치','발행하고 끝','댓글 → 자동 DM → 장비 보유 병원 안내'],['의료 리스크','사후 대응','발행 전 문구 검수 · 크리에이터 시술 이력 확인'],['보고','종료 후 1회','데일리 시트 공유 + 결과 보고서 + 영업 자료']];
+const cp=[['목표','조회수 · 발행 건수','시술 문의 → 장비 도입 문의까지'],['설계 단위','채널 하나씩 판매','검색 · 후기 · 확산 · 문의, 고객 여정 전체를 한 번에 설계'],['운영 범위','후기 따로, 확산 따로 다른 업체','후기 시딩 + 이슈 확산을 한 팀이 운영'],['채널','외부 매체 구매','자사 채널(돋보기 · 쇼츠 유틸) + 크리에이터 DB 직접 보유'],['전환 장치','발행하고 끝','댓글 → 자동 DM → 장비 보유 병원 안내'],['의료 리스크','사후 대응','발행 전 문구 검수 · 크리에이터 시술 이력 확인'],['보고','종료 후 1회','데일리 시트 + 결과 보고서 + 장비사 영업용 반응 리포트']];
 $('ctb').innerHTML=cp.map(([a,b,c])=>`<tr><td>${a}</td><td class="n">${b}</td><td class="y">${c}</td></tr>`).join('');
-const pd=[['블로그','소통이 살아 있는 블로거만','이웃 반응과 댓글이 실제로 오가는 블로그를 골라 섭외합니다.'],['릴스 + 자동 DM','댓글이 많은 크리에이터 우선','댓글 반응이 좋은 계정을 섭외하고, 댓글을 상담 DM으로 바꿉니다.'],['돋보기','자사 채널에 직접 발행','외부 구매 없이 와이트라이브 채널에서 탐색 탭 노출을 만듭니다.'],['유튜브 롱폼','관리 브이로그 섭외','연애 예능 출연진 등 관리 일상을 보여줄 수 있는 크리에이터를 섭외합니다.'],['커뮤니티','검색되는 대화 관리','카페에서 장비를 찾는 질문과 답변 흐름을 관리합니다.']];
+const pd=[['A · 블로그','소통이 살아 있는 블로거만','이웃 반응과 댓글이 실제로 오가는 블로그를 골라 섭외합니다.'],['A · 릴스 + 자동 DM','댓글이 많은 크리에이터 우선','댓글 반응이 좋은 계정을 섭외하고, 댓글을 상담 DM으로 바꿉니다.'],['A · 유튜브 롱폼','관리 브이로그 섭외','관리 일상을 자연스럽게 보여줄 수 있는 크리에이터를 섭외합니다.'],['B · 돋보기','자사 채널에 직접 발행','외부 구매 없이 와이트라이브 채널에서 탐색 탭 노출을 만듭니다.'],['B · 유튜브 쇼츠','자사 유틸 채널 운영','핵심 장면을 재편집해 와이트라이브 유틸 채널에서 쇼츠로 퍼뜨립니다.'],['B · 카페 · 커뮤니티','검색되는 대화 관리','카페·커뮤니티에서 시술을 찾는 질문과 답변 흐름을 관리합니다.']];
 $('pd5').innerHTML=pd.map(([a,b,c])=>`<article><span class="pf">${a}</span><h3>${b}</h3><p>${c}</p></article>`).join('');
 
 /* 진행 프로세스 */
