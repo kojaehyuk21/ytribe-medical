@@ -628,7 +628,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
       <div><b>반응 리포트</b><p>채널별 조회·댓글·확산 현황을 정리해 드립니다.</p></div>
     </div>
     <div class="spc">
-      <article><span class="ic" style="font-size:24px">⌕</span><h3>인스타그램 돋보기</h3><p>소재를 정보형 카드뉴스로 바꿔 탐색 탭에 노출합니다.</p><div class="tg"><span>카드뉴스</span><span>탐색 탭</span></div><button type="button" id="spdot">돋보기 예시 보기 →</button></article>
+      <article><span class="ic" style="font-size:24px">⌕</span><h3>인스타그램 돋보기</h3><p>소재를 정보형 카드뉴스로 바꿔 탐색 탭에 노출합니다.</p><div class="tg"><span>카드뉴스</span><span>탐색 탭</span></div><p class="nt">콘텐츠 예시는 미팅 때 보여드립니다</p></article>
       <article><span class="ic">▶</span><h3>유튜브 쇼츠 유틸 채널</h3><p>핵심 장면만 짧은 영상으로 재편집해 유틸 채널 쇼츠로 퍼뜨립니다.</p><div class="tg"><span>숏폼 재편집</span><span>유틸 채널</span></div><p class="nt">숏폼 예시는 미팅 때 보여드립니다</p></article>
       <article><span class="ic">💬</span><h3>카페 · 커뮤니티</h3><p>2040 여성 카페·커뮤니티에서 이슈가 대화로 이어지도록 게시글과 반응을 운영합니다.</p><div class="tg"><span>여성시대</span><span>네이트판</span><span>더쿠</span></div><p class="nt">커뮤니티 확산 사례는 미팅 때 보여드립니다</p></article>
     </div>
@@ -661,13 +661,11 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
         <p class="d">돋보기는 인스타그램 검색(탐색) 탭에 노출되는 정보형 콘텐츠입니다. 돋보기가 장비 이름을 넓게 알리고, 크리에이터 후기의 댓글이 그 관심을 문의로 잇습니다. 와이트라이브가 직접 운영하는 채널에 발행합니다.</p>
       </div>
       <div>
-        <div class="thg" id="thg"></div>
-        <p class="ex" style="color:#8a8ea8;margin-top:10px">돋보기 콘텐츠 예시 · 눌러서 크게 보기</p>
-        <div class="lk3">
+        <div class="lk3" style="margin-top:0">
           <span class="tag" style="color:var(--cream)">이렇게 연계도 가능합니다</span>
           <h3>돋보기 한 장이,<br>커뮤니티 대화까지 번집니다</h3>
           <ol class="fl3"><li>돋보기 카드뉴스 발행</li><li>커뮤니티에서 재확산</li><li>랭킹 진입 · 대화 확산</li></ol>
-          <p class="lk3n">돋보기 콘텐츠가 커뮤니티 랭킹까지 이어진 연계 사례는 미팅 때 추가로 보여드립니다.</p>
+          <p class="lk3n">돋보기 콘텐츠 예시와 커뮤니티 연계 사례는 미팅 때 대면으로 보여드립니다.</p>
         </div>
       </div>
     </div>
@@ -678,6 +676,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
 .fr{background:var(--ink);color:#c9cde0}
 .fr h2{color:#fff}.fr h2 em{font-style:normal;color:var(--cream)}
 .fv{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:start}
+.fv>div:last-child{align-self:center}
 .fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 12px}
 .fx div{background:#1a1c24;border-radius:16px;padding:20px}
 .fx b{display:block;font-size:clamp(30px,3.6vw,40px);color:#fff}
@@ -915,11 +914,6 @@ const tl=[['STEP 1','킥오프',['장비 소구점 정리','고객 여정 설계
 $('tl').innerHTML=tl.map(([w,h,l],i)=>`<div><span class="w">${i+1}</span><small>${w}</small><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 /* 돋보기 서비스 발행 썸네일 */
-const DOT_OK=DOT.filter(id=>!NO_EMBED.has(id));
-$('thg').innerHTML=DOT_OK.map((id,i)=>`<button type="button" data-i="${i}" aria-label="돋보기 예시 ${i+1} 크게 보기"><iframe src="https://www.instagram.com/p/${id}/embed/" scrolling="no" loading="lazy" tabindex="-1" title="돋보기 예시 ${i+1}"></iframe></button>`).join('');
-const fitThumb=()=>$('thg').querySelectorAll('button').forEach(b=>b.style.setProperty('--s',(b.clientWidth/326).toFixed(4)));
-fitThumb();if(window.ResizeObserver)new ResizeObserver(fitThumb).observe($('thg'));else addEventListener('resize',fitThumb);
-$('thg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openMd('돋보기 콘텐츠 예시','인스타그램 돋보기',`<div class="md-g" style="grid-template-columns:minmax(0,420px);justify-content:center">${igEmbed(DOT_OK[+b.dataset.i])}</div>`)});
 
 /* FAQ */
 const fq=[['어떤 품목까지 가능한가요?','장비(RF·HIFU·레이저), 스킨부스터, 필러·톡신, 리프팅 실 모두 가능합니다.'],['장비 도입 병원 수를 보장하나요?','보장하지 않습니다. 발행 수·조회·댓글·DM 반응처럼 저희가 책임질 수 있는 지표로 보고드립니다.'],['경쟁사에 알려지지 않을까요?','크리에이터 전원과 비밀유지 계약을 맺고 진행합니다.'],['운영 사례를 볼 수 있나요?','운영 사례는 미팅 때 대면으로 안내드립니다.'],['크리에이터를 고를 수 있나요?','후보 리스트를 드리고 함께 셀렉합니다.'],['진행 상황은 어떻게 보나요?','구글 시트로 매일 공유하고, 종료 후 보고서를 드립니다.'],['진행 기간은 얼마나 걸리나요?','품목과 예산, 출시 일정에 맞춰 협의합니다.'],['어떤 패키지를 골라야 하나요?','후기와 문의가 부족하면 후기 시딩, 알리고 싶은 소재가 있으면 이슈 확산, 인지도와 문의가 모두 필요하면 두 패키지를 합친 풀퍼널을 추천합니다. 빠른 인지도 형성이 목표라면 부스트 등급을 추천합니다.'],['어떤 채널로 진행하나요?','후기 시딩은 네이버 실사용 후기 블로그와 인스타그램 실사용 후기 릴스(자동 DM 포함)로 운영하고, 그로스부터 유튜브 롱폼이 더해집니다. 이슈 확산은 인스타그램 돋보기와 카페·커뮤니티로 운영하고, 그로스부터 유튜브 쇼츠 유틸 채널이 더해집니다. 두 패키지 모두 스타터·그로스·부스트 3단계입니다.'],['이슈 확산 패키지는 무엇인가요?','장비사가 가진 바이럴 소재를 인스타그램 돋보기, 유튜브 쇼츠 유틸 채널, 카페·커뮤니티(여성시대·네이트판·더쿠)에 맞게 다시 만들어 동시에 확산하는 패키지입니다. 단독으로도, 후기 시딩과 함께도 진행할 수 있습니다.'],['서비스 발행은 어떻게 되나요?','후기 시딩·이슈 확산 모든 패키지에 인스타그램 돋보기 컨셉 5건 제작 + 30건 발행(575만 원 상당)이 서비스로 포함됩니다. 두 패키지를 함께 진행해도 1회 적용되며, 와이트라이브 자사 채널에 발행됩니다.']];
@@ -955,7 +949,6 @@ const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 els.forEach(el=>ro.observe(el));
 }
 
-$('spdot').addEventListener('click',()=>openMd('돋보기 콘텐츠 예시','이슈 확산 · 인스타그램 돋보기',`<div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`));
 
 /* 상단 메뉴 현재 위치 표시 */
 (()=>{const G={journey:['journey','proof'],diff:['diff','us','process'],package:['package','seedx'],issue:['issue','spread'],free:['full','free']};
