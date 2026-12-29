@@ -289,18 +289,16 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .jg .lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .jg .lg i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .js{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
-.js button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .2s,transform .2s}
-.js button:hover,.js button:focus-visible{border-color:var(--ind);transform:translateY(-3px)}
-.js button:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.js>div{border:1px solid var(--line);border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .2s,transform .2s}
 .js .no{font-size:12px;font-weight:800;color:var(--mute)}
 .js .pf{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;padding:3px 9px;align-self:flex-start}
 .js b{font-size:15px;color:var(--ink);line-height:1.35}
 .js .jk{display:flex;gap:4px;flex-wrap:wrap}.js .jk i{font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;color:var(--ind);background:#eef0f8}.js .jk i.b{color:var(--ink);background:#eceef2}
 .js .pd{font-size:12px;font-weight:700;color:var(--ind);margin-top:auto}
 .js .go{font-size:12px;color:var(--mute)}
-.js button.end{background:var(--ind);border-color:var(--ind)}
-.js button.end b,.js button.end .no,.js button.end .pd,.js button.end .go{color:#fff}
-.js button.end .pf{background:#fff;color:var(--ind)}
+.js>div.end{background:var(--ind);border-color:var(--ind)}
+.js>div.end b,.js>div.end .no,.js>div.end .pd,.js>div.end .go{color:#fff}
+.js>div.end .pf{background:#fff;color:var(--ind)}
 .jx{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .jx div{border-radius:18px;background:var(--alt);padding:22px}
 .jx b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
@@ -334,7 +332,7 @@ dialog#md::backdrop{background:rgba(11,13,18,.6)}
       <div class="lg"><span><i style="background:var(--ind)"></i>와이트라이브 콘텐츠가 있을 때</span><span><i style="background:#c9ccd6"></i>후기·정보가 없을 때 (이탈)</span><span>· 개념도</span></div>
       <div class="js" id="js"></div>
     </div>
-    <p class="ex" style="margin-top:12px">A 후기 시딩 · B 이슈 확산 패키지가 단계를 나눠 맡습니다 · 단계를 누르면 예시 콘텐츠를 볼 수 있습니다 · 예시 콘텐츠는 상품 이해를 위한 참고 자료입니다</p>
+    <p class="ex" style="margin-top:12px">A 후기 시딩 · B 이슈 확산 패키지가 단계를 나눠 맡습니다</p>
     <div class="jx">
       <div><b>단계 사이마다 이탈 방지 콘텐츠</b><p>궁금증이 생기는 순간마다 다음 단계로 넘어갈 근거를 미리 깔아둡니다.</p></div>
       <div><b>마지막은 댓글 → 자동 DM → 상담</b><p>릴스에 댓글을 단 고객에게 장비 보유 병원 정보를 바로 보내, 문의로 연결합니다.</p></div>
@@ -846,15 +844,7 @@ const fmt=n=>n.toLocaleString('ko-KR');
 const run=el=>{const to=+el.dataset.to,suf=el.dataset.suf||'';if(RM){el.textContent=fmt(to)+suf;return}const t0=performance.now(),D=1600;const step=t=>{const p=Math.min((t-t0)/D,1),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 
 /* 예시 콘텐츠 링크 (상품별) */
-const BLOG=['https://blog.naver.com/yeonjuoh620/224509378199','https://blog.naver.com/00_0508/224510902090','https://blog.naver.com/miffya506/224503246112'];
-const YT_VIDEO=['WtwFsl9SW6w'];
-const YT_CH=[['조두팔','https://www.youtube.com/@%EC%A1%B0%EB%91%90%ED%8C%94%EC%9D%B4%EB%9D%BC%EA%B3%A0'],['THE 프리지아','https://www.youtube.com/channel/UCAbhooUR9thtUYAkLxk9iBg'],['홍주(hongju)','https://www.youtube.com/@%ED%99%8D%EC%A3%BChongju'],['여원 YEOWON','https://www.youtube.com/channel/UCE1rlSYNq9ZyxQIUV6y9ZwA'],['기몌민','https://www.youtube.com/@hyemin2004']];
-const REELS=['DYuFfwKPzgX','Dfoq2G2TK8F','Dd45KwAzLH5','DgKTjm2Ssmb','DgXm0GJStn2','DeMoM5qS4bp'];
-const DOT=['Db-W3hOn-b6','DfCMf4JiQuP','DUeQJuIj5SV','DeyeqBGge_O','DZrYan9jXH9','Deu8fP4D4kn','DVGDm9Yj2cu','Dc4hFA4kX7g','DUzm8y3EkSF','Dgb9px-RhBm','DdlJn7BiPuA','DeqQJohGHCy'];
 /* 게시자가 외부 퍼가기를 막은 게시물 — 링크로만 연결 */
-const NO_EMBED=new Set(['DYuFfwKPzgX','Dd45KwAzLH5','DgXm0GJStn2','DeMoM5qS4bp','DUeQJuIj5SV','DVGDm9Yj2cu','Dc4hFA4kX7g','DeqQJohGHCy']);
-const igEmbed=id=>NO_EMBED.has(id)?'':`<iframe src="https://www.instagram.com/p/${id}/embed/" height="560" loading="lazy" title="인스타그램 예시 콘텐츠"></iframe>`;
-const igLinks=arr=>{const l=arr.filter(id=>NO_EMBED.has(id));return l.length?`<p class="h3s" style="margin-top:18px">인스타그램에서 보기</p>`+linkList(l.map((id,i)=>['예시 콘텐츠 '+(i+1),`https://www.instagram.com/p/${id}/`])):''};
 
 /* 팝업 */
 const md=$('md');
@@ -865,19 +855,13 @@ const linkList=(arr)=>`<div class="md-l">${arr.map(([t,u])=>`<a href="${u}" targ
 
 /* 구매 여정 */
 const J=[
- {pf:'유튜브',k:['A'],t:'관리 브이로그에서 처음 알게 됨',p:'유튜브 롱폼 브이로그',go:'“이 장비 뭐지?”',
-  m:()=>`<p class="md-note">연애 예능 출연진 등 관리 브이로그 예시입니다.</p><div class="md-g">${YT_VIDEO.map(v=>`<iframe src="https://www.youtube-nocookie.com/embed/${v}" height="200" loading="lazy" allowfullscreen title="유튜브 예시"></iframe>`).join('')}</div><p class="h3s" style="margin-top:18px">채널 예시</p>${linkList(YT_CH)}`},
- {pf:'카페·블로그',k:['A','B'],t:'실제 반응과 실사용 후기로 통증·가격 확인',p:'커뮤니티 + 네이버 실사용 후기 블로그',go:'“받아본 사람 있나? 아프진 않나?”',
-  m:()=>`<p class="md-note">카페에서 반응을 확인하고, 블로그 후기로 통증·가격을 확인하는 단계입니다.</p><div class="md-mk">${document.querySelector('.nc').outerHTML}</div><p class="h3s" style="margin-top:18px">블로그 후기 예시</p>${linkList(BLOG.map((u,i)=>['실사용 시술 후기 예시 '+(i+1),u]))}`},
- {pf:'돋보기',k:['B'],t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”',
-  m:()=>`<p class="md-note">인스타그램 검색 탭에 노출되는 정보형 콘텐츠 예시입니다.</p><div class="md-g">${DOT.map(igEmbed).join('')}</div>${igLinks(DOT)}`},
- {pf:'릴스·자동 DM',k:['A'],t:'릴스 댓글 반응 확인 → DM으로 장비 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”',
-  m:()=>`<p class="md-note">댓글이 많이 달리는 릴스와, 댓글을 단 고객에게 자동 발송되는 DM 예시입니다.</p><div class="md-mk"><div class="kk" style="background:#fff;border:1px solid var(--line)"><div class="hd" style="color:#262626">Instagram 메시지</div><div class="m" style="background:#efefef">시술정보 부탁드려요!</div><div class="m r" style="background:#3797f0;color:#fff">안녕하세요! ○○ 리프팅 정보 보내드려요 :) 장비 보유 병원은 아래 링크에서 지역별로 확인할 수 있어요.</div><div class="m r" style="background:#3797f0;color:#fff">▶ 우리 동네 ○○ 병원 찾기</div></div></div><p class="h3s" style="margin-top:18px">릴스 후기 예시</p><div class="md-g">${REELS.map(igEmbed).join('')}</div>${igLinks(REELS)}`},
- {pf:'장비 도입',t:'시술 문의가 쌓인 병원이 장비를 찾음',p:'장비 도입 문의로 연결',go:'',end:1,
-  m:()=>`<p class="md-note">시술 문의가 쌓인 병원은 그 장비를 찾습니다.</p><div class="md-mk">${document.querySelector('#proof .kk').outerHTML}</div>`}
+ {pf:'유튜브',k:['A'],t:'관리 브이로그에서 처음 알게 됨',p:'유튜브 롱폼 브이로그',go:'“이 장비 뭐지?”'},
+ {pf:'카페·블로그',k:['A','B'],t:'실제 반응과 실사용 후기로 통증·가격 확인',p:'커뮤니티 + 네이버 실사용 후기 블로그',go:'“받아본 사람 있나? 아프진 않나?”'},
+ {pf:'돋보기',k:['B'],t:'셀럽 시술 후기 콘텐츠로 신뢰 확보',p:'인스타그램 돋보기',go:'“연예인도 받았네”'},
+ {pf:'릴스·자동 DM',k:['A'],t:'릴스 댓글 반응 확인 → DM으로 장비 보유 병원 안내',p:'실사용 후기 릴스 + 자동 DM',go:'“다들 어디서 받지? 근처에 있네”'},
+ {pf:'장비 도입',t:'시술 문의가 쌓인 병원이 장비를 찾음',p:'장비 도입 문의로 연결',go:'',end:1}
 ];
-$('js').innerHTML=J.map((s,i)=>`<button type="button" data-i="${i}" class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span>${s.k?`<span class="jk">${s.k.map(k=>k=='A'?'<i>A 후기 시딩</i>':'<i class="b">B 이슈 확산</i>').join('')}</span>`:''}<b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'장비사 매출 전환':'▸ '+s.p}</span></button>`).join('');
-$('js').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=J[+b.dataset.i];openMd(`STEP ${+b.dataset.i+1} · ${s.pf}`,s.p,s.m())});
+$('js').innerHTML=J.map((s,i)=>`<div class="${s.end?'end':''}"><span class="no">STEP ${i+1}</span><span class="pf">${s.pf}</span>${s.k?`<span class="jk">${s.k.map(k=>k=='A'?'<i>A 후기 시딩</i>':'<i class="b">B 이슈 확산</i>').join('')}</span>`:''}<b>${s.t}</b>${s.go?`<span class="go">${s.go}</span>`:''}<span class="pd">${s.end?'장비사 매출 전환':'채널 · '+s.p}</span></div>`).join('');
 /* 여정 그래프 */
 (()=>{const W=1000,H=260,P=40,n=J.length,x=i=>P+i*(W-2*P)/(n-1);
 const up=[22,42,62,80,95],dn=[22,12,7,4,3],y=v=>H-24-v*(H-60)/100;
